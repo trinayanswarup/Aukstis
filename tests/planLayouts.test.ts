@@ -60,3 +60,22 @@ test("visitors stand inside the apartment, and not inside furniture", () => {
     }
   }
 });
+
+test("every picture hangs on a wall, not on a window or in a doorway", () => {
+  for (const layout of Object.values(planLayouts)) {
+    const walls = wallPieces(layout).filter((piece) => piece.kind === "wall");
+    for (const item of layout.furniture) {
+      if (item.kind !== "painting") continue;
+      const across = item.along === "x" ? "z" : "x";
+      const start = item[item.along] - item.width / 2;
+      const wall = walls.find(
+        (piece) =>
+          piece.along === item.along &&
+          Math.abs(piece[across] - item[across]) < 0.2 &&
+          piece[item.along] <= start &&
+          piece[item.along] + piece.length >= start + item.width,
+      );
+      expect(wall, `${item.art} at ${item.x}, ${item.z}`).toBeDefined();
+    }
+  }
+});

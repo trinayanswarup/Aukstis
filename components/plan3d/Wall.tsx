@@ -17,7 +17,7 @@ export function Wall({ piece }: Props) {
 
   if (piece.kind === "door") {
     // Doors between rooms stand open. Only the front door is drawn.
-    return piece.outside ? <Box {...wallPart(piece, 0, CUT, 0.08)} color={FRONT_DOOR} /> : null;
+    return piece.outside ? <Box {...wallPart(piece, 0, CUT, 0.08)} color={FRONT_DOOR} material="wood" /> : null;
   }
   if (piece.kind === "window") {
     return (
@@ -49,7 +49,7 @@ export function WallTop({ piece }: Props) {
     return (
       <>
         <Box {...wallPart(piece, DOOR, CEILING, thick)} color={WALL} />
-        {piece.outside && <Box {...wallPart(piece, CUT, DOOR, 0.08)} color={FRONT_DOOR} />}
+        {piece.outside && <Box {...wallPart(piece, CUT, DOOR, 0.08)} color={FRONT_DOOR} material="wood" />}
       </>
     );
   }

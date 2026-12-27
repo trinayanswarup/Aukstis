@@ -4,11 +4,14 @@ import { Canvas } from "@react-three/fiber";
 import { useRef, useState } from "react";
 import { planLayouts } from "@/lib/planLayouts";
 import { wallPieces } from "@/lib/wallPieces";
+import BathroomTiles from "./BathroomTiles";
 import Box from "./Box";
 import Camera, { PLAN_FIELD_OF_VIEW } from "./Camera";
 import Ceiling from "./Ceiling";
+import Curtains from "./Curtains";
 import FurniturePiece from "./FurniturePiece";
 import FurnitureTop from "./FurnitureTop";
+import { CEILING, CUT, TILES } from "./heights";
 import LabelPositions from "./LabelPositions";
 import Lights from "./Lights";
 import Outside from "./Outside";
@@ -37,6 +40,8 @@ export default function Apartment3D({ floor, bedrooms, roomName, onOpenRoom }: P
   const room = rooms.find((room) => room.name === roomName);
   const inside = room !== undefined;
   const walls = wallPieces(layout);
+  const windows = walls.filter((piece) => piece.kind === "window");
+  const bathrooms = rooms.filter((room) => room.image === "Bathroom");
 
   function openRoom(name: string) {
     setActiveRoom(null);
@@ -78,6 +83,12 @@ export default function Apartment3D({ floor, bedrooms, roomName, onOpenRoom }: P
         {walls.map((piece) => (
           <Wall key={`${piece.along},${piece.x},${piece.z}`} piece={piece} />
         ))}
+        {windows.map((piece) => (
+          <Curtains key={`${piece.x},${piece.z}`} layout={layout} piece={piece} from={0.03} to={CUT} />
+        ))}
+        {bathrooms.map((room) => (
+          <BathroomTiles key={room.name} layout={layout} room={room} from={0.09} to={CUT} />
+        ))}
         {furniture.map((item) => (
           <FurniturePiece key={`${item.kind},${item.x},${item.z}`} item={item} />
         ))}
@@ -85,6 +96,12 @@ export default function Apartment3D({ floor, bedrooms, roomName, onOpenRoom }: P
         <UpperParts>
           {walls.map((piece) => (
             <WallTop key={`${piece.along},${piece.x},${piece.z}`} piece={piece} />
+          ))}
+          {windows.map((piece) => (
+            <Curtains key={`${piece.x},${piece.z}`} layout={layout} piece={piece} from={CUT} to={CEILING - 0.15} />
+          ))}
+          {bathrooms.map((room) => (
+            <BathroomTiles key={room.name} layout={layout} room={room} from={CUT} to={TILES} />
           ))}
           {furniture.map((item) => (
             <FurnitureTop key={`${item.kind},${item.x},${item.z}`} item={item} />

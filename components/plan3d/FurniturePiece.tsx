@@ -19,13 +19,13 @@ export default function FurniturePiece({ item }: { item: Furniture }) {
 
   switch (item.kind) {
     case "rug":
-      return <Box at={[x, 0, z]} size={[item.width, 0.02, item.depth]} color={item.color} />;
+      return <Box at={[x, 0, z]} size={[item.width, 0.02, item.depth]} color={item.color} material="linen" />;
 
     case "counter":
     case "vanity":
       return (
         <>
-          <Box at={[x, 0, z]} size={[item.width, 0.86, item.depth]} color={DARK_WOOD} />
+          <Box at={[x, 0, z]} size={[item.width, 0.86, item.depth]} color={DARK_WOOD} material="wood" />
           <Fronts {...item} from={0.08} to={0.86} />
           {item.kind === "vanity" && <Basin {...item} />}
           {item.kind === "counter" && item.wallCabinets && <HobAndSink {...item} />}
@@ -40,7 +40,7 @@ export default function FurniturePiece({ item }: { item: Furniture }) {
     case "closet":
       return (
         <>
-          <Box at={[x, 0, z]} size={[item.width, CLOSET, item.depth]} color={CLOSET_COLOR} />
+          <Box at={[x, 0, z]} size={[item.width, CLOSET, item.depth]} color={CLOSET_COLOR} material="wood" />
           <Fronts {...item} from={0.05} to={CLOSET} />
         </>
       );
@@ -54,27 +54,27 @@ export default function FurniturePiece({ item }: { item: Furniture }) {
     case "sofa":
       return (
         <>
-          <Box at={[x, 0.08, z]} size={[2.6, 0.7, 0.35]} color={FABRIC} round={0.08} />
-          <Box at={[x, 0.08, z + 0.3]} size={[2.6, 0.34, 0.75]} color={FABRIC} round={0.07} />
-          <Box at={[x, 0.08, z + 0.95]} size={[0.9, 0.34, 0.95]} color={FABRIC} round={0.07} />
-          <Box at={[x + 1.9, 0.38, z + 0.35]} size={[0.45, 0.36, 0.16]} color={RUST} round={0.07} />
-          <Box at={[x + 0.15, 0.38, z + 0.35]} size={[0.45, 0.36, 0.16]} color="#4f6f66" round={0.07} />
+          <Box at={[x, 0.08, z]} size={[2.6, 0.7, 0.35]} color={FABRIC} material="linen" round={0.08} />
+          <Box at={[x, 0.08, z + 0.3]} size={[2.6, 0.34, 0.75]} color={FABRIC} material="linen" round={0.07} />
+          <Box at={[x, 0.08, z + 0.95]} size={[0.9, 0.34, 0.95]} color={FABRIC} material="linen" round={0.07} />
+          <Box at={[x + 1.9, 0.38, z + 0.35]} size={[0.45, 0.36, 0.16]} color={RUST} material="linen" round={0.07} />
+          <Box at={[x + 0.15, 0.38, z + 0.35]} size={[0.45, 0.36, 0.16]} color="#4f6f66" material="linen" round={0.07} />
         </>
       );
 
     case "chair":
       return (
         <>
-          <Box at={[x, 0.08, z]} size={[0.75, 0.34, 0.75]} color={RUST} round={0.07} />
-          <Box at={[x + 0.57, 0.08, z]} size={[0.18, 0.68, 0.75]} color={RUST} round={0.07} />
+          <Box at={[x, 0.08, z]} size={[0.75, 0.34, 0.75]} color={RUST} material="linen" round={0.07} />
+          <Box at={[x + 0.57, 0.08, z]} size={[0.18, 0.68, 0.75]} color={RUST} material="linen" round={0.07} />
         </>
       );
 
     case "coffeeTable":
       return (
         <>
-          <Box at={[x, 0.3, z]} size={[0.9, 0.06, 0.6]} color={DARK_WOOD} round={0.02} />
-          <Box at={[x + 0.15, 0, z + 0.12]} size={[0.6, 0.3, 0.36]} color={DARK_WOOD} />
+          <Box at={[x, 0.3, z]} size={[0.9, 0.06, 0.6]} color={DARK_WOOD} material="wood" round={0.02} />
+          <Box at={[x + 0.15, 0, z + 0.12]} size={[0.6, 0.3, 0.36]} color={DARK_WOOD} material="wood" />
         </>
       );
 
@@ -97,6 +97,9 @@ export default function FurniturePiece({ item }: { item: Furniture }) {
           <ShowerGlass {...item} from={0.08} to={CUT} />
         </>
       );
+
+    case "painting":
+      return null; // Too high for the plan. See FurnitureTop.
 
     case "toilet":
       return (
@@ -195,14 +198,14 @@ function Table({ x, z, width, depth }: Area) {
 
   return (
     <>
-      <Box at={[x, 0.68, z]} size={[width, 0.05, depth]} color={WOOD} round={0.02} />
-      <Box at={[x + width / 2 - 0.1, 0, z + 0.3]} size={[0.2, 0.68, depth - 0.6]} color={DARK_WOOD} />
+      <Box at={[x, 0.68, z]} size={[width, 0.05, depth]} color={WOOD} material="wood" round={0.02} />
+      <Box at={[x + width / 2 - 0.1, 0, z + 0.3]} size={[0.2, 0.68, depth - 0.6]} color={DARK_WOOD} material="wood" />
       {chairs.map((chairZ) => (
         <group key={chairZ}>
-          <Box at={[x - 0.42, 0.38, chairZ]} size={[0.42, 0.07, 0.45]} color="#a57a58" round={0.03} />
-          <Box at={[x - 0.42, 0, chairZ]} size={[0.06, 0.85, 0.45]} color={WOOD} round={0.02} />
-          <Box at={[x + width, 0.38, chairZ]} size={[0.42, 0.07, 0.45]} color="#a57a58" round={0.03} />
-          <Box at={[x + width + 0.36, 0, chairZ]} size={[0.06, 0.85, 0.45]} color={WOOD} round={0.02} />
+          <Box at={[x - 0.42, 0.38, chairZ]} size={[0.42, 0.07, 0.45]} color="#a57a58" material="wood" round={0.03} />
+          <Box at={[x - 0.42, 0, chairZ]} size={[0.06, 0.85, 0.45]} color={WOOD} material="wood" round={0.02} />
+          <Box at={[x + width, 0.38, chairZ]} size={[0.42, 0.07, 0.45]} color="#a57a58" material="wood" round={0.03} />
+          <Box at={[x + width + 0.36, 0, chairZ]} size={[0.06, 0.85, 0.45]} color={WOOD} material="wood" round={0.02} />
         </group>
       ))}
     </>
@@ -222,12 +225,14 @@ function Bed({ x, z, width, pillows, color }: Extract<Furniture, { kind: "bed" }
         at={[x - 0.03, 0.18, pillowsAtBack ? z + 0.75 : z - 0.02]}
         size={[width + 0.06, 0.32, 1.27]}
         color={color}
+        material="linen"
         round={0.06}
       />
       <Box
         at={[x - 0.05, 0, pillowsAtBack ? z - 0.08 : z + 2]}
         size={[width + 0.1, 0.9, 0.08]}
         color={DARK_WOOD}
+        material="wood"
         round={0.02}
       />
       {[x + 0.1, x + width / 2 + 0.05].map((pillowX) => (
@@ -236,6 +241,7 @@ function Bed({ x, z, width, pillows, color }: Extract<Furniture, { kind: "bed" }
           at={[pillowX, 0.42, pillowZ]}
           size={[pillowWidth, 0.15, 0.45]}
           color="#fffaf0"
+          material="linen"
           round={0.07}
         />
       ))}
@@ -245,6 +251,7 @@ function Bed({ x, z, width, pillows, color }: Extract<Furniture, { kind: "bed" }
           at={[tableX, 0, pillowsAtBack ? z + 0.05 : z + 1.5]}
           size={[0.4, 0.42, 0.4]}
           color={WOOD}
+          material="wood"
           round={0.02}
         />
       ))}

@@ -1,6 +1,7 @@
 import type { Furniture } from "@/lib/planLayouts";
 import Box from "./Box";
 import { CEILING, CUT } from "./heights";
+import Painting from "./Painting";
 import { CLOSET, CLOSET_COLOR, Fronts, ShowerGlass } from "./FurniturePiece";
 
 // The high parts of the furniture. You only see them from inside a room.
@@ -11,7 +12,7 @@ export default function FurnitureTop({ item }: { item: Furniture }) {
     case "closet":
       return (
         <>
-          <Box at={[x, CLOSET, z]} size={[item.width, 2.25 - CLOSET, item.depth]} color={CLOSET_COLOR} />
+          <Box at={[x, CLOSET, z]} size={[item.width, 2.25 - CLOSET, item.depth]} color={CLOSET_COLOR} material="wood" />
           <Fronts {...item} from={CLOSET} to={2.25} />
         </>
       );
@@ -39,6 +40,9 @@ export default function FurnitureTop({ item }: { item: Furniture }) {
           <Glow at={[x + 0.05, 2.12, z + item.depth / 2]} size={[0.06, 0.05, item.depth - 0.3]} />
         </>
       );
+
+    case "painting":
+      return <Painting {...item} />;
 
     case "shower":
       return (

@@ -21,6 +21,7 @@ export default function Terrace({ x, z, width, depth }: Area) {
           at={[x, -0.1, boardZ]}
           size={[width - 0.14, 0.08, BOARD - 0.02]}
           color={i % 2 ? "#8b6a55" : "#94725c"}
+          material="wood"
         />
       ))}
       {glassPanes.map(({ at, size }) => (
