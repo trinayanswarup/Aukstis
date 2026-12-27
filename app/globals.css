@@ -21,9 +21,11 @@ body {
   color: var(--color-cloud);
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-amber);
-  outline-offset: 3px;
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 3px;
+  }
 }
 
 /* The building scene. The stage always keeps the shape of the image (16:9) and
