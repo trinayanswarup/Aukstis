@@ -1,3 +1,5 @@
+import { useThree } from "@react-three/fiber";
+import { useEffect } from "react";
 import type { PlanLayout, Room } from "@/lib/planLayouts";
 import type { View } from "@/lib/views";
 
@@ -9,6 +11,16 @@ export default function Lights({ view, layout, room }: Props) {
   const area = room ? room.width * room.depth : 0;
   // On the plan it is always day. In a room, the light fits the view outside.
   const night = room !== undefined && view.night;
+
+  // Shadows are a lot of work, so they are only drawn again when something changes.
+  // See also UpperParts.tsx.
+  const get = useThree((state) => state.get);
+  useEffect(() => {
+    const { gl, invalidate } = get();
+    gl.shadowMap.autoUpdate = false;
+    gl.shadowMap.needsUpdate = true;
+    invalidate();
+  }, [get, layout, room, view]);
 
   return (
     <>

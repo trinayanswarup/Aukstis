@@ -17,7 +17,7 @@ export default function Outside({ view, x, z }: Props) {
   const photo = usePhoto(view.photo);
 
   const geometry = useMemo(() => {
-    const { width, height } = (photo?.image as HTMLImageElement | undefined) ?? { width: 3, height: 1 };
+    const { width, height } = (photo?.image as ImageBitmap | undefined) ?? { width: 3, height: 1 };
     return ringGeometry(view, height / width);
   }, [photo, view]);
   useEffect(() => () => geometry.dispose(), [geometry]);

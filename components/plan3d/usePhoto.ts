@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { MirroredRepeatWrapping, RepeatWrapping, SRGBColorSpace, TextureLoader, type Texture } from "three";
+import { MirroredRepeatWrapping, RepeatWrapping, SRGBColorSpace, type Texture } from "three";
+import { loadPicture } from "./loadPicture";
 
 // Each photo is loaded once and then used again.
 const photos = new Map<string, Promise<Texture | null>>();
@@ -30,8 +31,7 @@ function loadPhoto(name: string, metres?: number) {
   const existing = photos.get(name);
   if (existing) return existing;
 
-  const photo = new TextureLoader()
-    .loadAsync(`/images/3d/${name}.webp`)
+  const photo = loadPicture(`/images/3d/${name}.webp`)
     .then((loaded) => {
       // The "bumps" files hold directions, not colours.
       if (!name.endsWith("-bumps")) loaded.colorSpace = SRGBColorSpace;

@@ -21,7 +21,7 @@ const BUTTONS = 112;
 // it, so that it never flies through the walls. After this many milliseconds it
 // continues.
 const FLY_HEIGHT = 7;
-const FLY_PAUSE = 750;
+const FLY_PAUSE = 450;
 
 type Props = {
   layout: PlanLayout;
@@ -70,7 +70,9 @@ export default function Camera({ layout, room, onArrive }: Props) {
     camera.mouseButtons.right = 0;
     camera.mouseButtons.middle = 0;
     camera.touches.two = 0;
-    camera.smoothTime = 0.55;
+    camera.smoothTime = 0.35;
+    // Arrived means closer than 5 cm. The last few centimetres take long.
+    camera.restThreshold = 0.05;
 
     const startFromTop = isFirstView.current && !calm;
     let changedAgain = false;

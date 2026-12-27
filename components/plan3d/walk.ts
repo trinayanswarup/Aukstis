@@ -4,7 +4,7 @@ import type { PlanLayout, Room } from "@/lib/planLayouts";
 import { smoothWalk, walkPath } from "@/lib/walkPath";
 import { EYES } from "./heights";
 
-const METRES_PER_SECOND = 2.4;
+const METRES_PER_SECOND = 4;
 // You look at where you will be this many metres further on.
 const LOOK_AHEAD = 1;
 // This close to the end, you turn to what there is to see in the room.
@@ -30,7 +30,7 @@ export function startWalk(controls: CameraControls, layout: PlanLayout, from: Ro
   return {
     path,
     length,
-    duration: MathUtils.clamp(length / METRES_PER_SECOND, 1.6, 4.5),
+    duration: MathUtils.clamp(length / METRES_PER_SECOND, 1.1, 2.6),
     seconds: 0,
     around: Math.atan2(now.x, now.z),
     up: Math.asin(now.y),
@@ -52,8 +52,8 @@ export function walkOn(controls: CameraControls, walk: Walk, seconds: number) {
     around = Math.atan2(next.x, next.z);
   }
   const turn = shortestTurn(walk.around, around);
-  walk.around += turn * (1 - Math.exp(-4 * seconds));
-  walk.up = MathUtils.damp(walk.up, walk.endUp, 4, seconds);
+  walk.around += turn * (1 - Math.exp(-7 * seconds));
+  walk.up = MathUtils.damp(walk.up, walk.endUp, 7, seconds);
 
   const ahead = new Vector3(
     Math.sin(walk.around) * Math.cos(walk.up),
@@ -61,7 +61,7 @@ export function walkOn(controls: CameraControls, walk: Walk, seconds: number) {
     Math.cos(walk.around) * Math.cos(walk.up),
   );
   controls.setLookAt(...eyes.toArray(), ...ahead.multiplyScalar(0.01).add(eyes).toArray(), false);
-  return progress === 1 && Math.abs(turn) < 0.004;
+  return progress === 1 && Math.abs(turn) < 0.02;
 }
 
 // The direction in which visitors look when they stand in a room.
