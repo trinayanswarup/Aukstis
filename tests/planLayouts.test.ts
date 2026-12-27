@@ -40,6 +40,23 @@ test("walls follow the rooms, with one shared wall, a door and a window", () => 
   // Outside walls 12 m, plus 2 m between the rooms, minus a 1 m door and 1 m window.
   expect(total("wall")).toBe(12);
   expect(total("window")).toBe(1);
+  expect(total("door")).toBe(1);
   // The door splits the wall between the rooms into two inside pieces.
-  expect(pieces.filter((piece) => !piece.outside)).toHaveLength(2);
+  expect(pieces.filter((piece) => piece.kind === "wall" && !piece.outside)).toHaveLength(2);
+});
+
+test("visitors stand inside the apartment, and not inside furniture", () => {
+  for (const { rooms, width, depth, furniture } of Object.values(planLayouts)) {
+    for (const room of rooms.filter((room) => room.image)) {
+      expect(room.view, room.name).toBeDefined();
+      const [x, z] = room.view!;
+      expect(x > 0.25 && x < width - 0.25 && z > 0.25 && z < depth - 0.25).toBe(true);
+      for (const item of furniture) {
+        if (item.kind === "rug" || !("depth" in item)) continue;
+        const isInItem =
+          x > item.x && x < item.x + item.width && z > item.z && z < item.z + item.depth;
+        expect(isInItem, `${room.name}: ${item.kind}`).toBe(false);
+      }
+    }
+  }
 });

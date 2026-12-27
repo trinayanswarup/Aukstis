@@ -1,7 +1,7 @@
 import type { Line, PlanLayout } from "./planLayouts";
 
 export type WallPiece = {
-  kind: "wall" | "window";
+  kind: "wall" | "window" | "door";
   x: number;
   z: number;
   length: number;
@@ -14,7 +14,7 @@ export type WallPiece = {
 const STEP = 0.25;
 
 // Works out the walls of an apartment. It walks along the edges of every room in
-// small steps, leaves gaps for doors, and joins equal steps into longer pieces.
+// small steps and joins equal steps into longer pieces.
 export function wallPieces(layout: PlanLayout): WallPiece[] {
   const pieces: WallPiece[] = [];
   const done = new Set<string>();
@@ -32,14 +32,16 @@ export function wallPieces(layout: PlanLayout): WallPiece[] {
 
       // Two rooms share an edge, but it is only one wall.
       const key = `${middleX},${middleZ}`;
-      if (done.has(key) || isOnAny(layout.doors, middleX, middleZ)) {
-        done.add(key);
+      if (done.has(key)) {
         current = null;
         continue;
       }
       done.add(key);
 
-      const kind = isOnAny(layout.windows, middleX, middleZ) ? "window" : "wall";
+      let kind: WallPiece["kind"] = "wall";
+      if (isOnAny(layout.windows, middleX, middleZ)) kind = "window";
+      if (isOnAny(layout.doors, middleX, middleZ)) kind = "door";
+
       if (current?.kind === kind) {
         current.length += STEP;
       } else {
