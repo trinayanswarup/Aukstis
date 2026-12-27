@@ -6,7 +6,6 @@ import { planLayouts } from "@/lib/planLayouts";
 import { hasPhotos, type Time } from "@/lib/roomPhotos";
 import { use3DReady } from "@/lib/use3DReady";
 import FlatImages from "./FlatImages";
-import RoomPhotos from "./RoomPhotos";
 
 const Apartment3D = lazy(() => import("./plan3d/Apartment3D"));
 
@@ -14,10 +13,9 @@ const Apartment3D = lazy(() => import("./plan3d/Apartment3D"));
 // plan or with the buttons at the bottom.
 export default function Gallery({ floor, bedrooms }: { floor: number; bedrooms: number }) {
   const [roomName, setRoomName] = useState<string | null>(null);
-  // The room the camera has reached. Until then, the photo of the room waits.
+  // The room the camera has reached. Until then, the realistic picture waits.
   const [reachedRoom, setReachedRoom] = useState<string | null>(null);
   const [time, setTime] = useState<Time>("day");
-  const [wantsPhotos, setWantsPhotos] = useState(true);
   const is3D = use3DReady();
   const photosExist = hasPhotos(floor);
 
@@ -26,17 +24,12 @@ export default function Gallery({ floor, bedrooms }: { floor: number; bedrooms: 
   // For example all the bedrooms, when the visitor stands in one of them.
   const similarRooms = room ? rooms.filter((other) => other.image === room.image) : [];
 
-  const isThere = !is3D || reachedRoom === roomName;
-  const photoRoom = wantsPhotos && isThere ? roomName : null;
-  const roomsToLoad = [...new Set([reachedRoom, roomName])].filter((name) => name !== null);
-
   let hint = "";
-  if (room && photosExist && (wantsPhotos || !is3D)) hint = "";
-  else if (is3D) hint = room ? "Drag to look around" : "Drag to turn, scroll to zoom, click a room to step inside";
+  if (is3D) hint = room ? "Drag to look around" : "Drag to turn, scroll to zoom, click a room to step inside";
   else if (!room) hint = "Click a room to look inside";
 
   const flatImages = (
-    <FlatImages floor={floor} bedrooms={bedrooms} image={room?.image} onOpenRoom={setRoomName} />
+    <FlatImages floor={floor} bedrooms={bedrooms} room={room} time={time} onOpenRoom={setRoomName} />
   );
 
   return (
@@ -53,6 +46,7 @@ export default function Gallery({ floor, bedrooms }: { floor: number; bedrooms: 
               bedrooms={bedrooms}
               roomName={roomName}
               time={photosExist ? time : undefined}
+              reachedRoom={reachedRoom}
               onArrive={setReachedRoom}
               onOpenRoom={setRoomName}
             />
@@ -62,30 +56,16 @@ export default function Gallery({ floor, bedrooms }: { floor: number; bedrooms: 
         flatImages
       )}
 
-      {photosExist && (
-        <RoomPhotos floor={floor} rooms={roomsToLoad} shown={photoRoom} time={time} />
-      )}
-
       {photosExist && room && (
-        <div className="absolute top-6 right-6 flex gap-2">
+        <div className="absolute top-6 right-6">
           <Buttons>
             <Choice selected={time === "day"} onClick={() => setTime("day")}>
               Day
             </Choice>
-            <Choice selected={time === "evening"} onClick={() => setTime("evening")}>
-              Evening
+            <Choice selected={time === "night"} onClick={() => setTime("night")}>
+              Night
             </Choice>
           </Buttons>
-          {is3D && (
-            <Buttons>
-              <Choice selected={wantsPhotos} onClick={() => setWantsPhotos(true)}>
-                Photo
-              </Choice>
-              <Choice selected={!wantsPhotos} onClick={() => setWantsPhotos(false)}>
-                Look around in 3D
-              </Choice>
-            </Buttons>
-          )}
         </div>
       )}
 
@@ -95,7 +75,7 @@ export default function Gallery({ floor, bedrooms }: { floor: number; bedrooms: 
 
       <div className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center gap-2 *:pointer-events-auto">
         {hint && !room && <p className="pointer-events-none!">{hint}</p>}
-        {is3D && similarRooms.length > 1 && (
+        {(is3D || photosExist) && similarRooms.length > 1 && (
           <Buttons>
             {similarRooms.map(({ name }) => (
               <Choice key={name} selected={name === roomName} onClick={() => setRoomName(name)}>

@@ -12,11 +12,13 @@ export type View = {
 };
 
 const sunset: View = { photo: "vilnius-sunset", horizon: 0.46, night: false };
+// The dusk photo, turned into a sunny day with AI.
+const day: View = { photo: "vilnius-day", horizon: 0.43, night: false };
 const dusk: View = { photo: "vilnius-dusk", horizon: 0.43, night: true };
 
 // Low floors look over the treetops, high floors look down on the Old Town. Where
 // visitors can choose the time, that decides which photo fits.
 export function viewFrom(floor: number, time?: Time) {
-  if (time) return time === "day" ? sunset : dusk;
+  if (time) return time === "day" ? day : dusk;
   return floor <= 7 ? sunset : dusk;
 }

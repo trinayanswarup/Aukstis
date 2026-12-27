@@ -3,7 +3,7 @@
 import { Canvas } from "@react-three/fiber";
 import { useRef, useState } from "react";
 import { planLayouts } from "@/lib/planLayouts";
-import type { Time } from "@/lib/roomPhotos";
+import { roomPanorama, type Time } from "@/lib/roomPhotos";
 import { viewFrom } from "@/lib/views";
 import { wallPieces } from "@/lib/wallPieces";
 import BathroomTiles from "./BathroomTiles";
@@ -19,6 +19,7 @@ import Lights from "./Lights";
 import Outside from "./Outside";
 import RoomFloor from "./RoomFloor";
 import RoomLabel from "./RoomLabel";
+import RoomPanorama from "./RoomPanorama";
 import Terrace from "./Terrace";
 import UpperParts from "./UpperParts";
 import { Wall, WallTop } from "./Wall";
@@ -28,15 +29,17 @@ type Props = {
   bedrooms: number;
   // The room the visitor stands in, or null to see the whole plan.
   roomName: string | null;
-  // Only for floors where visitors can choose the time.
+  // Only for floors with realistic pictures.
   time?: Time;
+  // The room the camera has reached.
+  reachedRoom: string | null;
   onArrive: (roomName: string | null) => void;
   onOpenRoom: (name: string) => void;
 };
 
 // The apartment as a 3D model, built from its layout in lib/planLayouts.ts.
 export default function Apartment3D(props: Props) {
-  const { floor, bedrooms, roomName, time, onArrive, onOpenRoom } = props;
+  const { floor, bedrooms, roomName, time, reachedRoom, onArrive, onOpenRoom } = props;
   // The room the visitor points at, or has reached with the keyboard.
   const [activeRoom, setActiveRoom] = useState<string | null>(null);
   const labels = useRef<HTMLDivElement>(null);
@@ -117,6 +120,21 @@ export default function Apartment3D(props: Props) {
             <Ceiling key={room.name} room={room} />
           ))}
         </UpperParts>
+
+        {/* The next room loads while you walk there. */}
+        {time &&
+          rooms
+            .filter((room) => room.view && [reachedRoom, roomName].includes(room.name))
+            .flatMap((room) =>
+              (["day", "night"] as const).map((pictureTime) => (
+                <RoomPanorama
+                  key={`${room.name},${pictureTime}`}
+                  room={room}
+                  src={roomPanorama(floor, room.name, pictureTime)}
+                  shown={room.name === roomName && roomName === reachedRoom && pictureTime === time}
+                />
+              )),
+            )}
 
         <Camera layout={layout} room={room} onArrive={onArrive} />
         <LabelPositions rooms={rooms} labels={labels} />

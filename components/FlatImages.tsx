@@ -1,18 +1,23 @@
 import Image from "next/image";
 import { roomImages } from "@/lib/images";
+import type { Room } from "@/lib/planLayouts";
+import { hasPhotos, roomPhoto, type Time } from "@/lib/roomPhotos";
 import FloorPlan from "./FloorPlan";
 
 type Props = {
   floor: number;
   bedrooms: number;
-  // The room image to show, or undefined for the floor plan.
-  image?: string;
+  // The room to show, or undefined for the floor plan.
+  room?: Room;
+  time: Time;
   onOpenRoom: (name: string) => void;
 };
 
 // The flat floor plan and room images. They show while the 3D model loads, and
 // when there is no 3D.
-export default function FlatImages({ floor, bedrooms, image, onOpenRoom }: Props) {
+export default function FlatImages({ floor, bedrooms, room, time, onOpenRoom }: Props) {
+  const image = room?.image;
+
   function fade(shown: boolean) {
     const opacity = shown ? "opacity-100" : "pointer-events-none opacity-0";
     return `transition-opacity duration-500 motion-reduce:transition-none ${opacity}`;
@@ -34,6 +39,16 @@ export default function FlatImages({ floor, bedrooms, image, onOpenRoom }: Props
           className={`object-cover ${fade(name === image)}`}
         />
       ))}
+      {room && hasPhotos(floor) && (
+        <Image
+          src={roomPhoto(floor, room.name, time)}
+          alt={`${room.name} on floor ${floor}, by ${time}`}
+          fill
+          sizes="(min-aspect-ratio: 2/1) 70vw, 125vh"
+          loading="eager"
+          className="object-cover"
+        />
+      )}
     </>
   );
 }

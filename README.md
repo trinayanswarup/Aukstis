@@ -80,19 +80,23 @@ On Windows, keep the project in a folder with a short path, such as
 5. If you replace a floor plan image, make it 1430 × 850 and update the room
    positions in `lib/planRooms.ts`.
 
-6. For realistic pictures of a floor, make one of each room by day and one in the
-   evening, taken from the same spot as in the 3D room. Put them in a folder such
-   as `public/images/rooms/floor-9` and add the floor to `lib/roomPhotos.ts`.
+6. For realistic pictures of a floor, you need two pictures of each room, by day
+   and at night: a 360 degree strip of 6144 × 2634 (`kitchen-day-360.webp`), and
+   a normal one for browsers that can't show 3D (`kitchen-day.webp`). Take them
+   from the spot where visitors stand in the 3D room. Put them in a folder such as
+   `public/images/rooms/floor-9` and add the floor to `lib/roomPhotos.ts`.
 
 ## Photos
 
 The realistic pictures of floor 9 are not photos of a real apartment. They were
-made from our 3D rooms with Nano Banana Pro on Higgsfield, and the city in their
-windows is invented.
+made from our 3D rooms with Nano Banana Pro on Higgsfield.
 
 The views from the windows are photos of Vilnius by
 [Jerzy Strzelecki](https://commons.wikimedia.org/wiki/File:Vilnius_-_view_from_Suba%C4%8Diaus_gatve_01(js).jpg) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0)) and
-[Diliff](https://commons.wikimedia.org/wiki/File:Vilnius_Old_Town_Skyline_at_dusk,_Lithuania_-_Diliff.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)), made smaller and mirrored.
+[Diliff](https://commons.wikimedia.org/wiki/File:Vilnius_Old_Town_Skyline_at_dusk,_Lithuania_-_Diliff.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)), made smaller and
+mirrored. In the pictures of floor 9, the photo by Diliff is behind the windows,
+made a little sharper at night and turned into a sunny day with AI. The day view
+and those pictures are therefore also CC BY-SA 3.0.
 The wood, stone, tiles and linen are from [Poly Haven](https://polyhaven.com) (CC0).
 
 ## Put it online
