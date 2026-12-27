@@ -8,7 +8,7 @@
   {"floor":7,"bedrooms":2,"bathrooms":1,"area_m2":112,"terrace_m2":10,"price_eur":484000,"status":"reserved","description":"Two large bedrooms with built-in closets, and a kitchen that opens onto the living room."},
   {"floor":8,"bedrooms":2,"bathrooms":1,"area_m2":112,"terrace_m2":10,"price_eur":497000,"status":"available","description":"The same plan as the seventh floor, with a clearer line to the Old Town roofs."},
   {"floor":9,"bedrooms":2,"bathrooms":1,"area_m2":86,"terrace_m2":26,"price_eur":472000,"status":"available","description":"The second step in the tower, with a wide terrace and windows on three sides."},
-  {"floor":10,"bedrooms":2,"bathrooms":1,"area_m2":86,"terrace_m2":8,"price_eur":451000,"status":"reserved","description":"Two bedrooms facing east, and an open kitchen facing the river."},
+  {"floor":10,"bedrooms":2,"bathrooms":1,"area_m2":86,"terrace_m2":8,"price_eur":451000,"status":"reserved","description":"Two bedrooms on opposite sides of the hall, and an open kitchen facing the river."},
   {"floor":11,"bedrooms":1,"bathrooms":1,"area_m2":86,"terrace_m2":8,"price_eur":459000,"status":"available","description":"One bedroom and one very large living space. Good for someone who works from home."},
   {"floor":12,"bedrooms":1,"bathrooms":1,"area_m2":86,"terrace_m2":8,"price_eur":540000,"status":"available","description":"The top floor. One large bedroom, a living room with windows on two sides, and nobody above you."}
 ]
