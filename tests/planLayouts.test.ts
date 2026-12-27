@@ -4,10 +4,11 @@ import { roomImages } from "@/lib/images";
 import { planLayouts, type PlanLayout } from "@/lib/planLayouts";
 import { wallPieces } from "@/lib/wallPieces";
 
-test("every apartment has a layout with the right number of bedrooms", () => {
+test("every apartment has a layout with the right number of bedrooms and bathrooms", () => {
   for (const unit of units) {
     const { rooms } = planLayouts[unit.bedrooms];
     expect(rooms.filter((room) => room.image === "Bedroom")).toHaveLength(unit.bedrooms);
+    expect(rooms.filter((room) => room.image === "Bathroom")).toHaveLength(unit.bathrooms);
   }
 });
 
