@@ -5,7 +5,7 @@ export const show3D = true;
 // Every image on the site is listed here. To use your own, put the files in
 // public/images and change the paths below.
 
-export const towerImage = "/images/tower.svg";
+export const towerImage = "/images/tower.webp";
 
 // One floor plan for each number of bedrooms.
 export function floorPlanImage(bedrooms: number) {

@@ -88,8 +88,8 @@ On Windows, keep the project in a folder with a short path, such as
 
 ## Photos
 
-The realistic pictures of the rooms are not photos of a real apartment. They were
-made from our 3D rooms with Nano Banana Pro on Higgsfield.
+The realistic pictures of the tower and the rooms are not photos of a real building.
+They were made from our own drawing and 3D rooms with Nano Banana Pro on Higgsfield.
 
 The views from the windows are photos of Vilnius by
 [Jerzy Strzelecki](https://commons.wikimedia.org/wiki/File:Vilnius_-_view_from_Suba%C4%8Diaus_gatve_01(js).jpg) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0)) and

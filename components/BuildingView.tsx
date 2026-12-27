@@ -77,6 +77,8 @@ export default function BuildingView({ units }: { units: Unit[] }) {
         )}
       </Scene>
 
+      {/* Darkens the sky in the corner, so the title stays easy to read. */}
+      <div className="pointer-events-none absolute top-0 left-0 h-144 w-240 bg-radial-[at_top_left] from-ink/80 to-transparent to-70%" />
       <header className="pointer-events-none absolute top-8 left-8 max-w-44 min-[1150px]:max-w-xs">
         <h1 className="text-6xl font-semibold tracking-tight">Aukštis</h1>
         <p className="mt-3 text-xl">Twelve apartments above Vilnius, one on each floor.</p>
