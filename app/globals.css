@@ -41,3 +41,14 @@ body {
   width: max(100cqw, 100cqh * 16 / 9);
   aspect-ratio: 16 / 9;
 }
+
+/* The floor plan. It always keeps the shape of the plan images (1430 x 850) and
+   grows until it fills its area, so the room buttons stay lined up. */
+.plan-area {
+  container-type: size;
+}
+
+.plan {
+  width: min(100cqw, 100cqh * 1430 / 850);
+  aspect-ratio: 1430 / 850;
+}

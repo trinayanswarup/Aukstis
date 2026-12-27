@@ -41,6 +41,7 @@ On Windows, keep the project in a folder with a short path, such as
 | `lib/filterUnits.ts`     | The filter logic                                        |
 | `lib/images.ts`          | The list of all images                                  |
 | `lib/floorShapes.ts`     | The clickable outline of each floor                     |
+| `lib/planRooms.ts`       | The clickable rooms on each floor plan                  |
 | `lib/getUnits.ts`        | Reads the units, or the saved copy if that fails        |
 | `app/actions.ts`         | Saves a booking                                         |
 | `supabase/schema.sql`    | Tables, access rules and the booking function           |
@@ -65,6 +66,8 @@ On Windows, keep the project in a folder with a short path, such as
    The tower image should be 16:9, for example 1920 × 1080.
 2. Redraw the outlines in `lib/floorShapes.ts`. Each floor is a list of "x,y"
    points measured in a 1920 × 1080 image.
+3. If you replace a floor plan, make it 1430 × 850 and update the room positions
+   in `lib/planRooms.ts`.
 
 ## Put it online
 
