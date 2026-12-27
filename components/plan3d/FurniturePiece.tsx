@@ -1,11 +1,17 @@
-import type { Furniture } from "@/lib/planLayouts";
+import type { Area, Furniture } from "@/lib/planLayouts";
 import Box from "./Box";
+import Glass from "./Glass";
+import { CUT } from "./heights";
 
 const WOOD = "#8a6245";
 const DARK_WOOD = "#5c4030";
 const FABRIC = "#cbbcab";
 const RUST = "#c9713f";
 const WHITE = "#fbf5ea";
+const METAL = "#b9b4ac";
+
+export const CLOSET = 1.15; // The height of a closet on the plan.
+export const CLOSET_COLOR = "#75533d";
 
 // Draws one piece of furniture out of a few boxes.
 export default function FurniturePiece({ item }: { item: Furniture }) {
@@ -16,9 +22,13 @@ export default function FurniturePiece({ item }: { item: Furniture }) {
       return <Box at={[x, 0, z]} size={[item.width, 0.02, item.depth]} color={item.color} />;
 
     case "counter":
+    case "vanity":
       return (
         <>
           <Box at={[x, 0, z]} size={[item.width, 0.86, item.depth]} color={DARK_WOOD} />
+          <Fronts {...item} from={0.08} to={0.86} />
+          {item.kind === "vanity" && <Basin {...item} />}
+          {item.kind === "counter" && item.wallCabinets && <HobAndSink {...item} />}
           <Box
             at={[x - 0.02, 0.86, z - 0.02]}
             size={[item.width + 0.04, 0.05, item.depth + 0.04]}
@@ -28,7 +38,12 @@ export default function FurniturePiece({ item }: { item: Furniture }) {
       );
 
     case "closet":
-      return <Box at={[x, 0, z]} size={[item.width, 1.15, item.depth]} color="#75533d" round={0.02} />;
+      return (
+        <>
+          <Box at={[x, 0, z]} size={[item.width, CLOSET, item.depth]} color={CLOSET_COLOR} />
+          <Fronts {...item} from={0.05} to={CLOSET} />
+        </>
+      );
 
     case "table":
       return <Table x={x} z={z} width={item.width} depth={item.depth} />;
@@ -75,8 +90,21 @@ export default function FurniturePiece({ item }: { item: Furniture }) {
         </>
       );
 
+    case "shower":
+      return (
+        <>
+          <Box at={[x, 0, z]} size={[item.width, 0.08, item.depth]} color={WHITE} round={0.02} />
+          <ShowerGlass {...item} from={0.08} to={CUT} />
+        </>
+      );
+
     case "toilet":
-      return <Box at={[x, 0, z]} size={[0.42, 0.42, 0.6]} color={WHITE} round={0.1} />;
+      return (
+        <>
+          <Box at={[x, 0, z]} size={[0.42, 0.42, 0.6]} color={WHITE} round={0.1} />
+          <Box at={[x + 0.02, 0.4, z + 0.02]} size={[0.38, 0.05, 0.56]} color="#efe7da" round={0.02} />
+        </>
+      );
 
     case "plant":
       return (
@@ -103,10 +131,65 @@ const LEAVES: [number, number, number, number, string][] = [
   [0.03, 1, 0.02, 0.17, "#5d8069"],
 ];
 
-type AreaProps = { x: number; z: number; width: number; depth: number };
+// Thin dark lines that divide a long cabinet into doors about 60 cm wide.
+export function Fronts({ x, z, width, depth, from, to }: Area & { from: number; to: number }) {
+  const alongX = width > depth;
+  const long = alongX ? width : depth;
+  const doors = Math.max(1, Math.round(long / 0.6));
+
+  return Array.from({ length: doors - 1 }, (_, i) => {
+    const offset = ((i + 1) * long) / doors;
+    return (
+      <Box
+        key={i}
+        at={alongX ? [x + offset, from, z - 0.003] : [x - 0.003, from, z + offset]}
+        size={alongX ? [0.012, to - from, depth + 0.006] : [width + 0.006, to - from, 0.012]}
+        color="#2f211a"
+      />
+    );
+  });
+}
+
+// A glass pane in front of the shower. It is open on the right side.
+export function ShowerGlass({ x, z, width, from, to }: Area & { from: number; to: number }) {
+  return (
+    <>
+      <Glass at={[x, from, z]} size={[width, to - from, 0.015]} />
+      <Box at={[x + width, from, z - 0.01]} size={[0.03, to - from, 0.035]} color={METAL} />
+    </>
+  );
+}
+
+function HobAndSink({ x, z, width }: Area) {
+  return (
+    <>
+      <Box at={[x + width * 0.62, 0.905, z + 0.07]} size={[0.6, 0.012, 0.46]} color="#1c1b1a" />
+      <Box at={[x + width * 0.2, 0.905, z + 0.1]} size={[0.6, 0.012, 0.4]} color="#8c8983" />
+      <Tap at={[x + width * 0.2 + 0.28, 0.91, z + 0.52]} />
+    </>
+  );
+}
+
+function Basin({ x, z, width, depth }: Area) {
+  return (
+    <>
+      <Box
+        at={[x + 0.06, 0.9, z + depth / 2 - 0.25]}
+        size={[width - 0.08, 0.1, 0.5]}
+        color={WHITE}
+        round={0.04}
+      />
+      <Tap at={[x + 0.02, 0.91, z + depth / 2 - 0.015]} />
+    </>
+  );
+}
+
+function Tap({ at }: { at: [number, number, number] }) {
+  return <Box at={at} size={[0.03, 0.25, 0.03]} color={METAL} round={0.01} />;
+}
 
 // A table with chairs along both long sides.
-function Table({ x, z, width, depth }: AreaProps) {
+function Table({ x, z, width, depth }: Area) {
   const chairsPerSide = Math.floor(depth / 0.75);
   const chairs = Array.from({ length: chairsPerSide }, (_, i) => z + 0.15 + i * 0.75);
 

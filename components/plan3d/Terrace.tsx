@@ -1,5 +1,6 @@
 import type { Area } from "@/lib/planLayouts";
 import Box from "./Box";
+import Glass from "./Glass";
 
 const BOARD = 0.25;
 
@@ -7,9 +8,9 @@ const BOARD = 0.25;
 export default function Terrace({ x, z, width, depth }: Area) {
   const boards = Array.from({ length: depth / BOARD }, (_, i) => z + i * BOARD);
   const glassPanes: { at: [number, number, number]; size: [number, number, number] }[] = [
-    { at: [x + 0.03, 0.45, z + depth / 2], size: [0.03, 0.9, depth] },
-    { at: [x + width / 2, 0.45, z + 0.03], size: [width, 0.9, 0.03] },
-    { at: [x + width / 2, 0.45, z + depth - 0.03], size: [width, 0.9, 0.03] },
+    { at: [x, 0, z], size: [0.03, 0.9, depth] },
+    { at: [x, 0, z], size: [width, 0.9, 0.03] },
+    { at: [x, 0, z + depth - 0.03], size: [width, 0.9, 0.03] },
   ];
 
   return (
@@ -23,10 +24,7 @@ export default function Terrace({ x, z, width, depth }: Area) {
         />
       ))}
       {glassPanes.map(({ at, size }) => (
-        <mesh key={at.join()} position={at}>
-          <boxGeometry args={size} />
-          <meshStandardMaterial color="#9fd0d6" transparent opacity={0.28} roughness={0.1} depthWrite={false} />
-        </mesh>
+        <Glass key={size.join() + at.join()} at={at} size={size} />
       ))}
     </>
   );

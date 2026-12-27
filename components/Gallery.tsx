@@ -1,58 +1,102 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { roomImages } from "@/lib/images";
-import PlanView from "./PlanView";
+import { planLayouts } from "@/lib/planLayouts";
+import { use3DReady } from "@/lib/use3DReady";
+import FlatImages from "./FlatImages";
 
-const PLAN = "Floor plan";
+const Apartment3D = lazy(() => import("./plan3d/Apartment3D"));
 
-// The floor plan and the room images. Visitors switch between them with the
-// buttons at the bottom, or by clicking a room on the plan.
+// The floor plan and the rooms. Visitors step into a room by clicking it on the
+// plan or with the buttons at the bottom.
 export default function Gallery({ floor, bedrooms }: { floor: number; bedrooms: number }) {
-  const [selected, setSelected] = useState(PLAN);
+  const [roomName, setRoomName] = useState<string | null>(null);
+  const is3D = use3DReady();
 
-  function fade(name: string) {
-    const opacity = name === selected ? "opacity-100" : "pointer-events-none opacity-0";
-    return `transition-opacity duration-500 motion-reduce:transition-none ${opacity}`;
-  }
+  const { rooms } = planLayouts[bedrooms];
+  const room = rooms.find((room) => room.name === roomName);
+  // For example all the bedrooms, when the visitor stands in one of them.
+  const similarRooms = room ? rooms.filter((other) => other.image === room.image) : [];
+
+  let hint = "";
+  if (is3D) hint = room ? "Drag to look around" : "Drag to turn, scroll to zoom, click a room to step inside";
+  else if (!room) hint = "Click a room to look inside";
+
+  const flatImages = (
+    <FlatImages floor={floor} bedrooms={bedrooms} image={room?.image} onOpenRoom={setRoomName} />
+  );
 
   return (
     <section aria-label="Images" className="relative overflow-hidden">
-      <div aria-hidden={selected !== PLAN} className={fade(PLAN)}>
-        <PlanView
-          floor={floor}
-          bedrooms={bedrooms}
-          visible={selected === PLAN}
-          onOpenRoom={setSelected}
-        />
-      </div>
+      {is3D ? (
+        <div
+          role="group"
+          aria-label={room ? `${room.name} on floor ${floor} in 3D` : `3D floor plan of floor ${floor}`}
+          className="absolute inset-0"
+        >
+          <Suspense fallback={flatImages}>
+            <Apartment3D
+              floor={floor}
+              bedrooms={bedrooms}
+              roomName={roomName}
+              onOpenRoom={setRoomName}
+            />
+          </Suspense>
+        </div>
+      ) : (
+        flatImages
+      )}
 
-      {roomImages.map((image) => (
-        <Image
-          key={image.src}
-          src={image.src}
-          alt={`${image.name} on floor ${floor}`}
-          fill
-          sizes="70vw"
-          aria-hidden={image.name !== selected}
-          className={`object-cover ${fade(image.name)}`}
-        />
-      ))}
+      {hint && room && (
+        <p className="pointer-events-none absolute top-6 left-6 rounded bg-ink/80 px-3 py-1">{hint}</p>
+      )}
 
-      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 rounded-md bg-ink p-1 whitespace-nowrap">
-        {[PLAN, ...roomImages.map((image) => image.name)].map((name) => (
-          <button
-            key={name}
-            type="button"
-            aria-pressed={name === selected}
-            onClick={() => setSelected(name)}
-            className="cursor-pointer rounded px-4 py-2 hover:bg-panel aria-pressed:bg-cloud aria-pressed:text-ink"
-          >
-            {name}
-          </button>
-        ))}
+      <div className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center gap-2 *:pointer-events-auto">
+        {hint && !room && <p className="pointer-events-none!">{hint}</p>}
+        {is3D && similarRooms.length > 1 && (
+          <Buttons>
+            {similarRooms.map(({ name }) => (
+              <Choice key={name} selected={name === roomName} onClick={() => setRoomName(name)}>
+                {name}
+              </Choice>
+            ))}
+          </Buttons>
+        )}
+        <Buttons>
+          <Choice selected={!room} onClick={() => setRoomName(null)}>
+            Floor plan
+          </Choice>
+          {roomImages.map(({ name }) => (
+            <Choice
+              key={name}
+              selected={room?.image === name}
+              onClick={() => setRoomName(rooms.find((room) => room.image === name)?.name ?? null)}
+            >
+              {name}
+            </Choice>
+          ))}
+        </Buttons>
       </div>
     </section>
+  );
+}
+
+function Buttons({ children }: { children: React.ReactNode }) {
+  return <div className="flex rounded-md bg-ink p-1 whitespace-nowrap">{children}</div>;
+}
+
+type ChoiceProps = { selected: boolean; onClick: () => void; children: React.ReactNode };
+
+function Choice({ selected, onClick, children }: ChoiceProps) {
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onClick}
+      className="cursor-pointer rounded px-4 py-2 hover:bg-panel aria-pressed:bg-cloud aria-pressed:text-ink"
+    >
+      {children}
+    </button>
   );
 }

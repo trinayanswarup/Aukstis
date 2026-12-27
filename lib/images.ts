@@ -1,3 +1,7 @@
+// true: the floor pages show the 3D model. false: they show the flat floor plans
+// and the room images below, for example when you have your own photos.
+export const show3D = true;
+
 // Every image on the site is listed here. To use your own, put the files in
 // public/images and change the paths below.
 

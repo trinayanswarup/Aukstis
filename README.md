@@ -42,7 +42,7 @@ On Windows, keep the project in a folder with a short path, such as
 | `lib/images.ts`          | The list of all images                                  |
 | `lib/floorShapes.ts`     | The clickable outline of each floor                     |
 | `lib/planLayouts.ts`     | Rooms, doors, windows and furniture of each floor plan  |
-| `components/plan3d`      | Draws those layouts as a 3D model                       |
+| `components/plan3d`      | Draws those layouts as a 3D model you can step into     |
 | `lib/planRooms.ts`       | The clickable rooms on the flat floor plan images       |
 | `lib/getUnits.ts`        | Reads the units, or the saved copy if that fails        |
 | `app/actions.ts`         | Saves a booking                                         |
@@ -68,11 +68,14 @@ On Windows, keep the project in a folder with a short path, such as
    The tower image should be 16:9, for example 1920 × 1080.
 2. Redraw the outlines in `lib/floorShapes.ts`. Each floor is a list of "x,y"
    points measured in a 1920 × 1080 image.
-3. The 3D floor plans are not images. To change one, edit its rooms, doors,
-   windows and furniture in `lib/planLayouts.ts`. All sizes are in metres.
-4. The flat floor plan images show while the 3D model loads, and in browsers
-   that can't show 3D. If you replace one, make it 1430 × 850 and update the
-   room positions in `lib/planRooms.ts`.
+3. The 3D floor plans and rooms are not images. To change one, edit its rooms,
+   doors, windows and furniture in `lib/planLayouts.ts`. All sizes are in metres.
+   `view` is where a visitor stands in a room, and the spot they look at.
+4. The floor plan and room images show while the 3D model loads, and in browsers
+   that can't show 3D. To always show them, for example when you have your own
+   photos, set `show3D` to `false` in `lib/images.ts`.
+5. If you replace a floor plan image, make it 1430 × 850 and update the room
+   positions in `lib/planRooms.ts`.
 
 ## Put it online
 

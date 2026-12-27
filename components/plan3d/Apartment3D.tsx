@@ -5,32 +5,42 @@ import { useRef, useState } from "react";
 import { planLayouts } from "@/lib/planLayouts";
 import { wallPieces } from "@/lib/wallPieces";
 import Box from "./Box";
-import Camera, { FIELD_OF_VIEW } from "./Camera";
+import Camera, { PLAN_FIELD_OF_VIEW } from "./Camera";
+import Ceiling from "./Ceiling";
 import FurniturePiece from "./FurniturePiece";
+import FurnitureTop from "./FurnitureTop";
 import LabelPositions from "./LabelPositions";
+import Lights from "./Lights";
+import Outside from "./Outside";
 import RoomFloor from "./RoomFloor";
 import RoomLabel from "./RoomLabel";
 import Terrace from "./Terrace";
-import Wall from "./Wall";
+import UpperParts from "./UpperParts";
+import { Wall, WallTop } from "./Wall";
 
 type Props = {
+  floor: number;
   bedrooms: number;
-  visible: boolean;
-  onOpenRoom: (image: string) => void;
+  // The room the visitor stands in, or null to see the whole plan.
+  roomName: string | null;
+  onOpenRoom: (name: string) => void;
 };
 
 // The apartment as a 3D model, built from its layout in lib/planLayouts.ts.
-export default function Apartment3D({ bedrooms, visible, onOpenRoom }: Props) {
+export default function Apartment3D({ floor, bedrooms, roomName, onOpenRoom }: Props) {
   // The room the visitor points at, or has reached with the keyboard.
   const [activeRoom, setActiveRoom] = useState<string | null>(null);
   const labels = useRef<HTMLDivElement>(null);
 
   const layout = planLayouts[bedrooms];
-  const { width, depth, terrace, rooms } = layout;
+  const { width, depth, terrace, rooms, furniture } = layout;
+  const room = rooms.find((room) => room.name === roomName);
+  const inside = room !== undefined;
+  const walls = wallPieces(layout);
 
-  function openRoom(image: string) {
+  function openRoom(name: string) {
     setActiveRoom(null);
-    onOpenRoom(image);
+    onOpenRoom(name);
   }
 
   return (
@@ -40,24 +50,11 @@ export default function Apartment3D({ bedrooms, visible, onOpenRoom }: Props) {
         frameloop="demand"
         shadows="percentage"
         dpr={[1, 2]}
-        camera={{ fov: FIELD_OF_VIEW, position: [width / 2, 25, depth / 2] }}
+        camera={{ fov: PLAN_FIELD_OF_VIEW, position: [width / 2, 25, depth / 2] }}
         className={activeRoom ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"}
       >
-        {/* Soft light from everywhere, and evening sun from the terrace side. */}
-        <hemisphereLight args={["#fff4e2", "#a08f7c", 1.7]} />
-        <directionalLight
-          position={[-9, 13, depth + 5]}
-          intensity={2.4}
-          color="#ffdcae"
-          castShadow
-          shadow-mapSize={[2048, 2048]}
-          shadow-camera-left={-16}
-          shadow-camera-right={16}
-          shadow-camera-top={16}
-          shadow-camera-bottom={-16}
-          shadow-camera-far={50}
-          shadow-normalBias={0.03}
-        />
+        <Lights layout={layout} room={room} />
+        <Outside floor={floor} x={width / 2} z={depth / 2} />
 
         {/* The slab under the apartment and the terrace. */}
         <Box at={[-0.14, -0.3, -0.14]} size={[width + 0.28, 0.29, depth + 0.28]} color="#8d8478" />
@@ -73,23 +70,36 @@ export default function Apartment3D({ bedrooms, visible, onOpenRoom }: Props) {
             key={room.name}
             room={room}
             active={room.name === activeRoom}
+            clickable={!inside}
             onPoint={setActiveRoom}
             onOpenRoom={openRoom}
           />
         ))}
-        {wallPieces(layout).map((piece) => (
+        {walls.map((piece) => (
           <Wall key={`${piece.along},${piece.x},${piece.z}`} piece={piece} />
         ))}
-        {layout.furniture.map((item) => (
+        {furniture.map((item) => (
           <FurniturePiece key={`${item.kind},${item.x},${item.z}`} item={item} />
         ))}
 
-        <Camera layout={layout} />
+        <UpperParts>
+          {walls.map((piece) => (
+            <WallTop key={`${piece.along},${piece.x},${piece.z}`} piece={piece} />
+          ))}
+          {furniture.map((item) => (
+            <FurnitureTop key={`${item.kind},${item.x},${item.z}`} item={item} />
+          ))}
+          {rooms.map((room) => (
+            <Ceiling key={room.name} room={room} />
+          ))}
+        </UpperParts>
+
+        <Camera layout={layout} room={room} />
         <LabelPositions rooms={rooms} labels={labels} />
       </Canvas>
 
       {/* Hidden rather than removed, so the labels keep their positions. */}
-      <div ref={labels} hidden={!visible}>
+      <div ref={labels} hidden={inside}>
         {rooms.map((room) => (
           <RoomLabel
             key={room.name}

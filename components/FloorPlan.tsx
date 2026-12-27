@@ -6,7 +6,7 @@ type Props = {
   floor: number;
   bedrooms: number;
   visible: boolean;
-  onOpenRoom: (image: string) => void;
+  onOpenRoom: (name: string) => void;
 };
 
 // The floor plan image, with an invisible button on top of each room.
@@ -28,7 +28,7 @@ export default function FloorPlan({ floor, bedrooms, visible, onOpenRoom }: Prop
               key={room.name}
               type="button"
               aria-label={`Look inside: ${room.name}`}
-              onClick={() => onOpenRoom(room.image)}
+              onClick={() => onOpenRoom(room.name)}
               className="absolute cursor-pointer rounded border-3 border-transparent transition-colors hover:border-amber hover:bg-amber/25 focus-visible:border-amber focus-visible:bg-amber/25"
               style={{
                 left: `${room.left}%`,

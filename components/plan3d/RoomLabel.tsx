@@ -4,7 +4,7 @@ type Props = {
   room: Room;
   active: boolean;
   onPoint: (name: string | null) => void;
-  onOpenRoom: (image: string) => void;
+  onOpenRoom: (name: string) => void;
 };
 
 // The name of a room, shown on top of the model. It is a real button, so it also
@@ -25,7 +25,7 @@ export default function RoomLabel({ room, active, onPoint, onOpenRoom }: Props) 
       type="button"
       data-room={name}
       aria-label={`Look inside: ${name}`}
-      onClick={() => onOpenRoom(image)}
+      onClick={() => onOpenRoom(name)}
       onFocus={() => onPoint(name)}
       onBlur={() => onPoint(null)}
       onPointerEnter={() => onPoint(name)}
