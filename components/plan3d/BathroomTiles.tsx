@@ -3,7 +3,7 @@ import type { PlanLayout, Room } from "@/lib/planLayouts";
 import { wallPieces, type WallPiece } from "@/lib/wallPieces";
 import { sheetGeometry } from "./geometry";
 import Surface from "./Surface";
-import { wallThickness } from "./wallPart";
+import { INSIDE_WALL, wallThickness } from "./wallPart";
 
 type Props = {
   layout: PlanLayout;
@@ -26,8 +26,9 @@ export default function BathroomTiles({ layout, room, from, to }: Props) {
 function TiledWall({ piece, room, from, to }: { piece: WallPiece; room: Room; from: number; to: number }) {
   const { x, z, along, length } = piece;
   const half = wallThickness(piece) / 2;
-  // Slightly longer, to also cover the end of the wall next to a door.
-  const width = length + half * 2 - 0.02;
+  // Slightly longer, to also cover the end of the wall next to a door. Not more than
+  // the thickness of an inside wall, or the tiles would stick out in the next room.
+  const width = length + INSIDE_WALL - 0.02;
 
   const sheet = useMemo(() => sheetGeometry(width, from, to), [width, from, to]);
   useEffect(() => () => sheet.dispose(), [sheet]);

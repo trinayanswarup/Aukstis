@@ -2,8 +2,11 @@ import type { WallPiece } from "@/lib/wallPieces";
 
 type Triple = [number, number, number];
 
+export const INSIDE_WALL = 0.14;
+const OUTSIDE_WALL = 0.28;
+
 export function wallThickness(piece: WallPiece) {
-  return piece.outside ? 0.28 : 0.14;
+  return piece.outside ? OUTSIDE_WALL : INSIDE_WALL;
 }
 
 // Where a box must go to run along a piece of wall, from one height to another.
