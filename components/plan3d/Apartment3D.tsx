@@ -130,7 +130,7 @@ export default function Apartment3D(props: Props) {
                 <RoomPanorama
                   key={`${room.name},${pictureTime}`}
                   room={room}
-                  src={roomPanorama(floor, room.name, pictureTime)}
+                  src={roomPanorama(bedrooms, room.name, pictureTime)}
                   shown={room.name === roomName && roomName === reachedRoom && pictureTime === time}
                 />
               )),

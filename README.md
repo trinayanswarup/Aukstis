@@ -44,7 +44,7 @@ On Windows, keep the project in a folder with a short path, such as
 | `lib/planLayouts.ts`     | Rooms, doors, windows and furniture of each floor plan  |
 | `components/plan3d`      | Draws those layouts as a 3D model you can step into     |
 | `lib/views.ts`           | Which photo of Vilnius is behind the windows            |
-| `lib/roomPhotos.ts`      | Which floors have realistic pictures of the rooms       |
+| `lib/roomPhotos.ts`      | Which layouts have realistic pictures of the rooms      |
 | `lib/walkPath.ts`        | The way from one room to the next, through the doors    |
 | `lib/planRooms.ts`       | The clickable rooms on the flat floor plan images       |
 | `lib/getUnits.ts`        | Reads the units, or the saved copy if that fails        |
@@ -80,21 +80,21 @@ On Windows, keep the project in a folder with a short path, such as
 5. If you replace a floor plan image, make it 1430 × 850 and update the room
    positions in `lib/planRooms.ts`.
 
-6. For realistic pictures of a floor, you need two pictures of each room, by day
+6. For realistic pictures of a layout, you need two pictures of each room, by day
    and at night: a 360 degree strip of 6144 × 2634 (`kitchen-day-360.webp`), and
    a normal one for browsers that can't show 3D (`kitchen-day.webp`). Take them
    from the spot where visitors stand in the 3D room. Put them in a folder such as
-   `public/images/rooms/floor-9` and add the floor to `lib/roomPhotos.ts`.
+   `public/images/rooms/2-bedroom` and add the layout to `lib/roomPhotos.ts`.
 
 ## Photos
 
-The realistic pictures of floor 9 are not photos of a real apartment. They were
+The realistic pictures of floors 7 to 10 are not photos of a real apartment. They were
 made from our 3D rooms with Nano Banana Pro on Higgsfield.
 
 The views from the windows are photos of Vilnius by
 [Jerzy Strzelecki](https://commons.wikimedia.org/wiki/File:Vilnius_-_view_from_Suba%C4%8Diaus_gatve_01(js).jpg) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0)) and
 [Diliff](https://commons.wikimedia.org/wiki/File:Vilnius_Old_Town_Skyline_at_dusk,_Lithuania_-_Diliff.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)), made smaller and
-mirrored. In the pictures of floor 9, the photo by Diliff is behind the windows,
+mirrored. In the pictures of floors 7 to 10, the photo by Diliff is behind the windows,
 made a little sharper at night and turned into a sunny day with AI. The day view
 and those pictures are therefore also CC BY-SA 3.0.
 The wood, stone, tiles and linen are from [Poly Haven](https://polyhaven.com) (CC0).

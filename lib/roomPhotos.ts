@@ -3,23 +3,24 @@
 
 export type Time = "day" | "night";
 
-// The floors that have pictures of every room, by day and at night. For floor 9
-// they are in public/images/rooms/floor-9.
-const floorsWithPhotos = [9];
+// The layouts that have pictures of every room, by day and at night. The number is
+// how many bedrooms the layout has. All floors with that layout share the pictures
+// in public/images/rooms/2-bedroom.
+const layoutsWithPhotos = [2];
 
-export function hasPhotos(floor: number) {
-  return floorsWithPhotos.includes(floor);
+export function hasPhotos(bedrooms: number) {
+  return layoutsWithPhotos.includes(bedrooms);
 }
 
 // What you see when you enter, for browsers that can't show 3D. For example
-// /images/rooms/floor-9/living-room-day.webp
-export function roomPhoto(floor: number, roomName: string, time: Time) {
+// /images/rooms/2-bedroom/living-room-day.webp
+export function roomPhoto(bedrooms: number, roomName: string, time: Time) {
   const file = roomName.toLowerCase().replaceAll(" ", "-");
-  return `/images/rooms/floor-${floor}/${file}-${time}.webp`;
+  return `/images/rooms/${bedrooms}-bedroom/${file}-${time}.webp`;
 }
 
 // The room all around you: a strip of 360 degrees wide, with the direction you
 // look in when you enter in its middle.
-export function roomPanorama(floor: number, roomName: string, time: Time) {
-  return roomPhoto(floor, roomName, time).replace(".webp", "-360.webp");
+export function roomPanorama(bedrooms: number, roomName: string, time: Time) {
+  return roomPhoto(bedrooms, roomName, time).replace(".webp", "-360.webp");
 }

@@ -17,7 +17,7 @@ export default function Gallery({ floor, bedrooms }: { floor: number; bedrooms: 
   const [reachedRoom, setReachedRoom] = useState<string | null>(null);
   const [time, setTime] = useState<Time>("day");
   const is3D = use3DReady();
-  const photosExist = hasPhotos(floor);
+  const photosExist = hasPhotos(bedrooms);
 
   const { rooms } = planLayouts[bedrooms];
   const room = rooms.find((room) => room.name === roomName);

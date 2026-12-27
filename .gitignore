@@ -41,3 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+
+# originals of the AI pictures, too big for the repository
+/higgsfield/

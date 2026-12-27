@@ -39,9 +39,9 @@ export default function FlatImages({ floor, bedrooms, room, time, onOpenRoom }: 
           className={`object-cover ${fade(name === image)}`}
         />
       ))}
-      {room && hasPhotos(floor) && (
+      {room && hasPhotos(bedrooms) && (
         <Image
-          src={roomPhoto(floor, room.name, time)}
+          src={roomPhoto(bedrooms, room.name, time)}
           alt={`${room.name} on floor ${floor}, by ${time}`}
           fill
           sizes="(min-aspect-ratio: 2/1) 70vw, 125vh"
