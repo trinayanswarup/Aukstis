@@ -1,17 +1,22 @@
 import type { PlanLayout, Room } from "@/lib/planLayouts";
+import { viewFrom } from "@/lib/views";
+
+type Props = { floor: number; layout: PlanLayout; room?: Room };
 
 // Soft light from everywhere, evening sun from the terrace side, and a warm
 // ceiling lamp in the room the visitor stands in.
-export default function Lights({ layout, room }: { layout: PlanLayout; room?: Room }) {
+export default function Lights({ floor, layout, room }: Props) {
   const area = room ? room.width * room.depth : 0;
+  // On the plan it is always day. In a room, the light fits the view outside.
+  const night = room !== undefined && viewFrom(floor).night;
 
   return (
     <>
       <hemisphereLight args={["#fff4e2", "#a08f7c", room ? 1.1 : 1.7]} />
       <directionalLight
         position={[-9, 13, layout.depth + 5]}
-        intensity={2.4}
-        color="#ffdcae"
+        intensity={night ? 0.4 : 2.4}
+        color={night ? "#9db8e6" : "#ffdcae"}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-16}

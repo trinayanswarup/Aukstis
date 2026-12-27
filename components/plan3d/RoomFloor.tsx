@@ -1,6 +1,8 @@
 import { useEffect, useMemo } from "react";
 import type { Room } from "@/lib/planLayouts";
-import { edgeShadowTexture, floorTexture } from "./floorTexture";
+import { edgeShadowTexture } from "./edgeShadow";
+import { floorGeometry } from "./geometry";
+import Surface from "./Surface";
 
 type Props = {
   room: Room;
@@ -17,16 +19,15 @@ export default function RoomFloor({ room, active, clickable, onPoint, onOpenRoom
   const middleX = x + width / 2;
   const middleZ = z + depth / 2;
 
-  const texture = useMemo(() => floorTexture(floor, width, depth), [floor, width, depth]);
+  const sheet = useMemo(() => floorGeometry(x, z, width, depth), [x, z, width, depth]);
   const shadow = useMemo(() => edgeShadowTexture(width, depth), [width, depth]);
-  useEffect(() => () => texture.dispose(), [texture]);
+  useEffect(() => () => sheet.dispose(), [sheet]);
   useEffect(() => () => shadow.dispose(), [shadow]);
 
   return (
     <>
-      <mesh position={[middleX, 0, middleZ]} rotation-x={-Math.PI / 2} receiveShadow>
-        <planeGeometry args={[width, depth]} />
-        <meshStandardMaterial map={texture} roughness={0.8} />
+      <mesh geometry={sheet} receiveShadow>
+        <Surface name={floor === "wood" ? "woodFloor" : "stoneFloor"} />
       </mesh>
 
       <mesh position={[middleX, 0.004, middleZ]} rotation-x={-Math.PI / 2}>

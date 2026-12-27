@@ -43,6 +43,7 @@ On Windows, keep the project in a folder with a short path, such as
 | `lib/floorShapes.ts`     | The clickable outline of each floor                     |
 | `lib/planLayouts.ts`     | Rooms, doors, windows and furniture of each floor plan  |
 | `components/plan3d`      | Draws those layouts as a 3D model you can step into     |
+| `lib/views.ts`           | Which photo of Vilnius is behind the windows            |
 | `lib/planRooms.ts`       | The clickable rooms on the flat floor plan images       |
 | `lib/getUnits.ts`        | Reads the units, or the saved copy if that fails        |
 | `app/actions.ts`         | Saves a booking                                         |
@@ -76,6 +77,13 @@ On Windows, keep the project in a folder with a short path, such as
    photos, set `show3D` to `false` in `lib/images.ts`.
 5. If you replace a floor plan image, make it 1430 × 850 and update the room
    positions in `lib/planRooms.ts`.
+
+## Photos
+
+The views from the windows are photos of Vilnius by
+[Jerzy Strzelecki](https://commons.wikimedia.org/wiki/File:Vilnius_-_view_from_Suba%C4%8Diaus_gatve_01(js).jpg) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0)) and
+[Diliff](https://commons.wikimedia.org/wiki/File:Vilnius_Old_Town_Skyline_at_dusk,_Lithuania_-_Diliff.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)), made smaller and mirrored.
+The wood, stone, tiles and linen are from [Poly Haven](https://polyhaven.com) (CC0).
 
 ## Put it online
 

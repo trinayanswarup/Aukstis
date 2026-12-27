@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import type { Room } from "@/lib/planLayouts";
-import { edgeShadowTexture } from "./floorTexture";
+import { edgeShadowTexture } from "./edgeShadow";
 import { CEILING } from "./heights";
 
 // The ceiling of one room, with a round lamp. It only has an underside, so the

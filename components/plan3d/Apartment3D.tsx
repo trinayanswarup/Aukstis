@@ -53,7 +53,7 @@ export default function Apartment3D({ floor, bedrooms, roomName, onOpenRoom }: P
         camera={{ fov: PLAN_FIELD_OF_VIEW, position: [width / 2, 25, depth / 2] }}
         className={activeRoom ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"}
       >
-        <Lights layout={layout} room={room} />
+        <Lights floor={floor} layout={layout} room={room} />
         <Outside floor={floor} x={width / 2} z={depth / 2} />
 
         {/* The slab under the apartment and the terrace. */}
