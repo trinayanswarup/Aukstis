@@ -240,6 +240,7 @@ export const planLayouts: Record<number, PlanLayout> = {
       { kind: "sofa", x: 1.9, z: 0.5 },
       { kind: "coffeeTable", x: 3.3, z: 2.7 },
       { kind: "chair", x: 5.1, z: 3 },
+      { kind: "chair", x: 1.75, z: 3.5, faces: "right" },
       { kind: "plant", x: 6.4, z: 0.6 },
       { kind: "counter", x: 0.16, z: 9.7, width: 4.3, depth: 0.6, wallCabinets: true },
       { kind: "counter", x: 0.16, z: 7.1, width: 0.7, depth: 2 },
