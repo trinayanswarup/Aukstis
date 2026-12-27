@@ -12,12 +12,13 @@ const owner = await database.connect("postgres");
 
 const server = createServer(async (request, response) => {
   const { pathname } = new URL(request.url, "http://localhost");
+  const action = `${request.method} ${pathname}`;
   let answer;
   let status = 200;
   try {
-    if (pathname === "/rest/v1/units") {
+    if (action === "GET /rest/v1/units") {
       answer = (await visitor.query("select * from units order by floor")).rows;
-    } else if (pathname === "/rest/v1/rpc/book_unit") {
+    } else if (action === "POST /rest/v1/rpc/book_unit") {
       const body = JSON.parse(Buffer.concat(await request.toArray()).toString());
       const result = await visitor.query("select book_unit($1, $2, $3, $4) as answer", [
         body.p_floor,
