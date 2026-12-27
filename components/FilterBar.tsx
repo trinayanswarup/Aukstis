@@ -35,7 +35,7 @@ export default function FilterBar({
   return (
     <form
       aria-label="Filter floors"
-      className="fixed inset-x-0 bottom-0 flex items-center gap-x-10 bg-ink px-8 py-4 max-[1150px]:gap-x-6"
+      className="fixed inset-x-0 bottom-0 flex flex-wrap items-center gap-x-10 gap-y-2 bg-ink px-8 py-4 whitespace-nowrap"
     >
       <label className="flex items-center gap-3">
         <span className="w-32">Up to {formatPrice(price)}</span>

@@ -6,7 +6,85 @@ apartment and request a booking.
 **The building is fictional.** The apartments, prices and descriptions are
 invented, and nothing here is for sale.
 
-**This project is AI-assisted.** Most of the code was written with Claude Code.
+**This project is AI-assisted.** Most of the code, the placeholder images and
+the texts were made with Claude Code.
 
 Built with Next.js, TypeScript, Tailwind and Supabase. It is meant to run on the
 free plans of Supabase and Vercel.
+
+## Run it on your computer
+
+You need Node.js 22 or newer. You don't need a Supabase account.
+
+1. `npm install`
+2. Copy `.env.example` to a new file called `.env.local`.
+3. `npm run db:local` starts a temporary database. Leave it running.
+4. In a second terminal, `npm run dev`, then open http://localhost:3000.
+
+On Windows, keep the project in a folder with a short path, such as
+`C:\projects\aukstis`. The temporary database fails to start in very long paths.
+
+## Commands
+
+| Command                  | What it does                                                |
+| ------------------------ | ----------------------------------------------------------- |
+| `npm test`               | Runs all tests, including double booking on a real Postgres |
+| `npm run check`          | Checks types and code style                                 |
+| `npm run units:pull`     | Updates the backup copy from the database                   |
+| `npm run units:seed`     | Rebuilds `supabase/seed.sql` from `data/units.json`         |
+| `npm run check:supabase` | Tests your real Supabase project as a visitor               |
+
+## Where things are
+
+| File                     | What it is                                              |
+| ------------------------ | ------------------------------------------------------- |
+| `lib/filterUnits.ts`     | The filter logic                                        |
+| `lib/images.ts`          | The list of all images                                  |
+| `lib/floorShapes.ts`     | The clickable outline of each floor                     |
+| `lib/getUnits.ts`        | Reads the units, or the saved copy if that fails        |
+| `app/actions.ts`         | Saves a booking                                         |
+| `supabase/schema.sql`    | Tables, access rules and the booking function           |
+| `data/units.json`        | Starting data and backup copy of the units              |
+
+## How booking works
+
+- The first request reserves the apartment at once. A `unique` rule in the
+  database makes a second booking for the same floor impossible.
+- Visitors can't read, change or delete bookings. They can only call the
+  `book_unit` function, which answers "booked" or "taken".
+- To cancel, delete the row from `bookings` in the Supabase dashboard. The
+  apartment becomes available again by itself.
+- If the database can't be reached, the site shows the saved copy, says that
+  availability is unknown and turns booking off.
+- There is no spam protection, and email addresses aren't verified. That is fine
+  for a demo but not for a real building.
+
+## Use your own images
+
+1. Put your files in `public/images` and change the paths in `lib/images.ts`.
+   The tower image should be 16:9, for example 1920 × 1080.
+2. Redraw the outlines in `lib/floorShapes.ts`. Each floor is a list of "x,y"
+   points measured in a 1920 × 1080 image.
+
+## Put it online
+
+**Supabase**
+
+1. Create a free project at https://supabase.com.
+2. Open the SQL Editor. Paste in all of `supabase/schema.sql` and run it. Then do
+   the same with `supabase/seed.sql`.
+3. Click **Connect** and copy the project URL and the **publishable** key into
+   `.env.local`. Never use the secret key in this project.
+4. Run `npm run check:supabase`. Every line should say PASS. Then delete the test
+   booking from the `bookings` table.
+
+**Vercel**
+
+1. Push the project to a GitHub repository.
+2. At https://vercel.com, choose **Add New > Project** and import the repository.
+3. Under **Environment Variables**, add `SUPABASE_URL` and
+   `SUPABASE_PUBLISHABLE_KEY` with the values from `.env.local`.
+4. Click **Deploy**.
+
+Supabase pauses free projects after a week without activity. The site then shows
+the saved copy until you restore the project from the Supabase dashboard.

@@ -77,7 +77,7 @@ export default function BuildingView({ units }: { units: Unit[] }) {
         )}
       </Scene>
 
-      <header className="pointer-events-none absolute top-8 left-8 max-w-xs">
+      <header className="pointer-events-none absolute top-8 left-8 max-w-44 min-[1150px]:max-w-xs">
         <h1 className="text-6xl font-semibold tracking-tight">Aukštis</h1>
         <p className="mt-3 text-xl">Twelve apartments above Vilnius, one on each floor.</p>
         <p className="mt-1">Point at a floor to see it. Click to go inside.</p>
