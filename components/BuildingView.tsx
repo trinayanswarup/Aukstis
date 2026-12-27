@@ -18,7 +18,11 @@ export default function BuildingView({ units }: { units: Unit[] }) {
   const [activeFloor, setActiveFloor] = useState<number | null>(null);
   const [openingFloor, setOpeningFloor] = useState<number | null>(null);
 
-  const matchingUnits = filterUnits(units, filters);
+  // See lib/getUnits.ts: "unknown" means we are showing the saved copy.
+  const databaseIsDown = units.some((unit) => unit.status === "unknown");
+  const activeFilters = databaseIsDown ? { ...filters, onlyAvailable: false } : filters;
+
+  const matchingUnits = filterUnits(units, activeFilters);
   const matchingFloors = new Set(matchingUnits.map((unit) => unit.floor));
   const activeUnit = units.find((unit) => unit.floor === activeFloor);
 
@@ -77,12 +81,19 @@ export default function BuildingView({ units }: { units: Unit[] }) {
         <h1 className="text-6xl font-semibold tracking-tight">Aukštis</h1>
         <p className="mt-3 text-xl">Twelve apartments above Vilnius, one on each floor.</p>
         <p className="mt-1">Point at a floor to see it. Click to go inside.</p>
+        {databaseIsDown && (
+          <p role="status" className="mt-5 rounded-md bg-ink px-4 py-3">
+            Booking is off right now because we can&apos;t reach our database.
+            You can still look around.
+          </p>
+        )}
       </header>
       <p className="absolute top-8 right-8">This building is fictional.</p>
 
       <FilterBar
         units={units}
-        filters={filters}
+        filters={activeFilters}
+        availabilityIsKnown={!databaseIsDown}
         matchCount={matchingUnits.length}
         onChange={setFilters}
       />

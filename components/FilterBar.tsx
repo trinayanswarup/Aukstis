@@ -13,15 +13,21 @@ type Props = {
   units: Unit[];
   filters: Filters;
   matchCount: number;
+  availabilityIsKnown: boolean;
   onChange: (filters: Filters) => void;
 };
 
-export default function FilterBar({ units, filters, matchCount, onChange }: Props) {
+export default function FilterBar({
+  units,
+  filters,
+  matchCount,
+  availabilityIsKnown,
+  onChange,
+}: Props) {
   const prices = units.map((unit) => unit.price_eur);
   const lowestPrice = Math.ceil(Math.min(...prices) / PRICE_STEP) * PRICE_STEP;
   const highestPrice = Math.ceil(Math.max(...prices) / PRICE_STEP) * PRICE_STEP;
   const bedroomOptions = [...new Set(units.map((unit) => unit.bedrooms))].sort();
-  const availabilityIsKnown = units.every((unit) => unit.status !== "unknown");
   const price = filters.maxPrice ?? highestPrice;
   const anyFilterSet =
     filters.maxPrice !== null || filters.bedrooms !== null || filters.onlyAvailable;

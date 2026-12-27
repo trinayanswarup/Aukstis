@@ -10,7 +10,8 @@
     "test": "vitest run",
     "check": "next typegen && tsc --noEmit && eslint .",
     "units:seed": "node scripts/make-seed.mjs",
-    "db:local": "node scripts/dev-database.mjs"
+    "db:local": "node scripts/dev-database.mjs",
+    "units:pull": "node --env-file=.env.local scripts/pull-units.mjs && npm run units:seed"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
