@@ -1,0 +1,45 @@
+import { expect, test } from "vitest";
+import units from "@/data/units.json";
+import { roomImages } from "@/lib/images";
+import { planLayouts, type PlanLayout } from "@/lib/planLayouts";
+import { wallPieces } from "@/lib/wallPieces";
+
+test("every apartment has a layout with the right number of bedrooms", () => {
+  for (const unit of units) {
+    const { rooms } = planLayouts[unit.bedrooms];
+    expect(rooms.filter((room) => room.image === "Bedroom")).toHaveLength(unit.bedrooms);
+  }
+});
+
+test("the rooms fill the whole apartment, and their images exist", () => {
+  const imageNames = [undefined, ...roomImages.map((image) => image.name)];
+  for (const { rooms, width, depth } of Object.values(planLayouts)) {
+    const roomArea = rooms.reduce((sum, room) => sum + room.width * room.depth, 0);
+    expect(roomArea).toBeCloseTo(width * depth);
+    for (const room of rooms) expect(imageNames).toContain(room.image);
+  }
+});
+
+test("walls follow the rooms, with one shared wall, a door and a window", () => {
+  const layout: PlanLayout = {
+    width: 4,
+    depth: 2,
+    terrace: { x: 0, z: 0, width: 0, depth: 0 },
+    rooms: [
+      { name: "Left", x: 0, z: 0, width: 2, depth: 2, floor: "wood" },
+      { name: "Right", x: 2, z: 0, width: 2, depth: 2, floor: "wood" },
+    ],
+    doors: [[2, 0.5, 2, 1.5]],
+    windows: [[0, 0.5, 0, 1.5]],
+    furniture: [],
+  };
+  const pieces = wallPieces(layout);
+  const total = (kind: string) =>
+    pieces.filter((piece) => piece.kind === kind).reduce((sum, piece) => sum + piece.length, 0);
+
+  // Outside walls 12 m, plus 2 m between the rooms, minus a 1 m door and 1 m window.
+  expect(total("wall")).toBe(12);
+  expect(total("window")).toBe(1);
+  // The door splits the wall between the rooms into two inside pieces.
+  expect(pieces.filter((piece) => !piece.outside)).toHaveLength(2);
+});

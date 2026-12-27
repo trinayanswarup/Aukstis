@@ -1,4 +1,5 @@
-// Where each room is on the floor plan images, so visitors can click it.
+// Where each room is on the flat floor plan images, so visitors can click it.
+// The 3D model does not use this. It is built from lib/planLayouts.ts.
 //
 // Positions are percentages of the plan image, measured from its top left corner.
 // When you replace a plan image, change these to match it.
