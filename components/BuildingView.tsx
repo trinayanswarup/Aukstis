@@ -77,18 +77,20 @@ export default function BuildingView({ units }: { units: Unit[] }) {
         )}
       </Scene>
 
-      <header className="pointer-events-none absolute top-8 left-8 max-w-md">
+      <header className="pointer-events-none absolute top-8 left-8 max-w-xs">
         <h1 className="text-6xl font-semibold tracking-tight">Aukštis</h1>
         <p className="mt-3 text-xl">Twelve apartments above Vilnius, one on each floor.</p>
         <p className="mt-1">Point at a floor to see it. Click to go inside.</p>
+      </header>
+      <div className="pointer-events-none absolute top-8 right-8 w-64 text-right">
+        <p>This building is fictional.</p>
         {databaseIsDown && (
-          <p role="status" className="mt-5 rounded-md bg-ink px-4 py-3">
+          <p role="status" className="mt-4 rounded-md bg-ink px-4 py-3 text-left">
             Booking is off right now because we can&apos;t reach our database.
             You can still look around.
           </p>
         )}
-      </header>
-      <p className="absolute top-8 right-8">This building is fictional.</p>
+      </div>
 
       <FilterBar
         units={units}

@@ -14,12 +14,12 @@ export default function FloorLabel({ unit, matches }: Props) {
       className="pointer-events-none absolute flex -translate-y-1/2 items-center"
       style={{ right: `${100 - left}%`, top: `${middleY}%` }}
     >
-      <div className="flex w-72 items-center gap-5 rounded-md bg-ink/95 px-5 py-4">
+      <div className="flex items-center gap-5 rounded-md bg-ink/95 px-5 py-4">
         <p className="min-w-16 text-center -mt-3 text-7xl leading-none font-medium tabular-nums">
           <span className="sr-only">Floor </span>
           {unit.floor}
         </p>
-        <div>
+        <div className="whitespace-nowrap">
           <p className="text-xl font-semibold">{formatPrice(unit.price_eur)}</p>
           <p className="text-soft">{formatBedrooms(unit.bedrooms)}</p>
           <Status status={unit.status} />

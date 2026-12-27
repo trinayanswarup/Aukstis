@@ -41,8 +41,8 @@ export async function bookUnit(
     revalidatePath("/", "layout"); // Show the new availability on every page.
     return { outcome: data === "booked" ? "booked" : "taken", ...details };
   } catch (error) {
-    // Log the reason only, never the visitor's details.
-    console.error("Booking failed:", error instanceof Error ? error.message : (error as { code?: string })?.code);
+    // Log only the error code. The full error could contain the visitor's details.
+    console.error("Booking failed. Code:", (error as { code?: string }).code || "no answer");
     return { outcome: "failed", ...details };
   }
 }

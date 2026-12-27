@@ -23,7 +23,7 @@ function reply(status: number, body: unknown): RequestListener {
 
 beforeEach(() => {
   vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", "test");
-  vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 
 afterEach(() => {

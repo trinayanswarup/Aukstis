@@ -20,7 +20,7 @@ export async function getUnits(): Promise<Unit[]> {
     }
     return data;
   } catch (error) {
-    console.error("Using the saved copy of the units:", (error as Error).message);
+    console.warn("Using the saved copy of the units:", (error as Error).message);
     return savedUnits.map((unit) => ({ ...unit, status: "unknown" }));
   }
 }
