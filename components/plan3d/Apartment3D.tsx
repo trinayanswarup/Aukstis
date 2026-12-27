@@ -3,6 +3,8 @@
 import { Canvas } from "@react-three/fiber";
 import { useRef, useState } from "react";
 import { planLayouts } from "@/lib/planLayouts";
+import type { Time } from "@/lib/roomPhotos";
+import { viewFrom } from "@/lib/views";
 import { wallPieces } from "@/lib/wallPieces";
 import BathroomTiles from "./BathroomTiles";
 import Box from "./Box";
@@ -26,11 +28,15 @@ type Props = {
   bedrooms: number;
   // The room the visitor stands in, or null to see the whole plan.
   roomName: string | null;
+  // Only for floors where visitors can choose the time.
+  time?: Time;
+  onArrive: (roomName: string | null) => void;
   onOpenRoom: (name: string) => void;
 };
 
 // The apartment as a 3D model, built from its layout in lib/planLayouts.ts.
-export default function Apartment3D({ floor, bedrooms, roomName, onOpenRoom }: Props) {
+export default function Apartment3D(props: Props) {
+  const { floor, bedrooms, roomName, time, onArrive, onOpenRoom } = props;
   // The room the visitor points at, or has reached with the keyboard.
   const [activeRoom, setActiveRoom] = useState<string | null>(null);
   const labels = useRef<HTMLDivElement>(null);
@@ -39,6 +45,7 @@ export default function Apartment3D({ floor, bedrooms, roomName, onOpenRoom }: P
   const { width, depth, terrace, rooms, furniture } = layout;
   const room = rooms.find((room) => room.name === roomName);
   const inside = room !== undefined;
+  const view = viewFrom(floor, time);
   const walls = wallPieces(layout);
   const windows = walls.filter((piece) => piece.kind === "window");
   const bathrooms = rooms.filter((room) => room.image === "Bathroom");
@@ -58,8 +65,8 @@ export default function Apartment3D({ floor, bedrooms, roomName, onOpenRoom }: P
         camera={{ fov: PLAN_FIELD_OF_VIEW, position: [width / 2, 25, depth / 2] }}
         className={activeRoom ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"}
       >
-        <Lights floor={floor} layout={layout} room={room} />
-        <Outside floor={floor} x={width / 2} z={depth / 2} />
+        <Lights view={view} layout={layout} room={room} />
+        <Outside view={view} x={width / 2} z={depth / 2} />
 
         {/* The slab under the apartment and the terrace. */}
         <Box at={[-0.14, -0.3, -0.14]} size={[width + 0.28, 0.29, depth + 0.28]} color="#8d8478" />
@@ -111,7 +118,7 @@ export default function Apartment3D({ floor, bedrooms, roomName, onOpenRoom }: P
           ))}
         </UpperParts>
 
-        <Camera layout={layout} room={room} />
+        <Camera layout={layout} room={room} onArrive={onArrive} />
         <LabelPositions rooms={rooms} labels={labels} />
       </Canvas>
 

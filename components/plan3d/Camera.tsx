@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { MathUtils, PerspectiveCamera, Spherical, Vector3 } from "three";
 import type { Line, PlanLayout, Room } from "@/lib/planLayouts";
 import { CUT, EYES } from "./heights";
+import { roomDirection, startWalk, walkOn, type Walk } from "./walk";
 
 const DEGREES = Math.PI / 180;
 export const PLAN_FIELD_OF_VIEW = 30;
@@ -22,12 +23,22 @@ const BUTTONS = 112;
 const FLY_HEIGHT = 7;
 const FLY_PAUSE = 750;
 
-// Looks at the whole apartment, or stands inside one room.
-export default function Camera({ layout, room }: { layout: PlanLayout; room?: Room }) {
+type Props = {
+  layout: PlanLayout;
+  room?: Room;
+  // Called with the name of the room once the camera stands in it, and with null
+  // once it is back above the plan.
+  onArrive: (roomName: string | null) => void;
+};
+
+// Looks at the whole apartment, stands inside one room, or walks to the next one.
+export default function Camera({ layout, room, onArrive }: Props) {
   const controls = useRef<CameraControls>(null);
   const isFirstView = useRef(true);
   const lastRoom = useRef<Room | undefined>(undefined);
+  const walk = useRef<Walk | null>(null);
   const { width, height } = useThree((state) => state.size);
+  const invalidate = useThree((state) => state.invalidate);
 
   // A room needs a wider view than the plan, which is seen from far away.
   useFrame(({ camera, invalidate }, seconds) => {
@@ -38,6 +49,15 @@ export default function Camera({ layout, room }: { layout: PlanLayout; room?: Ro
     if (Math.abs(camera.fov - target) < 0.05) camera.fov = target;
     camera.updateProjectionMatrix();
     invalidate();
+  });
+
+  useFrame(({ invalidate }, seconds) => {
+    if (!controls.current || !walk.current || !room) return;
+    invalidate();
+    if (!walkOn(controls.current, walk.current, Math.min(seconds, 0.05))) return;
+    walk.current = null;
+    standInRoom(controls.current, room, false);
+    onArrive(room.name);
   });
 
   useEffect(() => {
@@ -53,23 +73,41 @@ export default function Camera({ layout, room }: { layout: PlanLayout; room?: Ro
     camera.smoothTime = 0.55;
 
     const startFromTop = isFirstView.current && !calm;
-    function arrive() {
+    let changedAgain = false;
+    async function arrive() {
       if (!camera) return;
-      if (room?.view) standInRoom(camera, room.view, fly);
-      else showPlan(camera, layout, width / height, 1 - BUTTONS / height, fly, startFromTop);
+      if (room?.view) {
+        await standInRoom(camera, room, fly);
+      } else {
+        showPlan(camera, layout, width / height, 1 - BUTTONS / height, fly, startFromTop);
+      }
+      if (!changedAgain) onArrive(room?.name ?? null);
     }
 
     // The view also changes when the window gets another size. That needs no flight.
     const changedRoom = room !== lastRoom.current;
-    const passRoom = room?.view ?? lastRoom.current?.view;
+    const previousRoom = lastRoom.current;
+    const wasWalking = walk.current !== null;
+    const passRoom = room?.view ?? previousRoom?.view;
     isFirstView.current = false;
     lastRoom.current = room;
+    walk.current = null;
 
-    if (!fly || !changedRoom || !passRoom) return arrive();
-    lookFromAbove(camera, passRoom);
-    const timer = setTimeout(arrive, FLY_PAUSE);
-    return () => clearTimeout(timer);
-  }, [layout, room, width, height]);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (!fly || !changedRoom || !passRoom) {
+      arrive();
+    } else if (room && previousRoom && !wasWalking) {
+      walk.current = startWalk(camera, layout, previousRoom, room);
+      invalidate();
+    } else {
+      lookFromAbove(camera, passRoom);
+      timer = setTimeout(arrive, FLY_PAUSE);
+    }
+    return () => {
+      changedAgain = true;
+      clearTimeout(timer);
+    };
+  }, [layout, room, width, height, onArrive, invalidate]);
 
   return <CameraControls ref={controls} />;
 }
@@ -80,12 +118,12 @@ function lookFromAbove(camera: CameraControls, [x, z, lookX, lookZ]: Line) {
   camera.setLookAt(x, FLY_HEIGHT, z, lookX, 0, lookZ, true);
 }
 
-function standInRoom(camera: CameraControls, view: Line, fly: boolean) {
-  const [x, z, lookX, lookZ] = view;
+function standInRoom(camera: CameraControls, room: Room, fly: boolean) {
+  const [x, z] = room.view!;
   const eyes = new Vector3(x, EYES, z);
   // Turning happens around a point right in front of your eyes, so that it feels
   // like turning your head.
-  const ahead = new Vector3(lookX, 1.15, lookZ).sub(eyes).setLength(0.01).add(eyes);
+  const ahead = roomDirection(room).setLength(0.01).add(eyes);
 
   camera.minDistance = 0.01;
   camera.minPolarAngle = 60 * DEGREES;
@@ -96,7 +134,7 @@ function standInRoom(camera: CameraControls, view: Line, fly: boolean) {
 
   camera.normalizeRotations();
   camera.setFocalOffset(0, 0, 0, fly);
-  camera.setLookAt(...eyes.toArray(), ...ahead.toArray(), fly);
+  return camera.setLookAt(...eyes.toArray(), ...ahead.toArray(), fly);
 }
 
 function showPlan(

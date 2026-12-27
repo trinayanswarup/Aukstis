@@ -1,14 +1,14 @@
 import type { PlanLayout, Room } from "@/lib/planLayouts";
-import { viewFrom } from "@/lib/views";
+import type { View } from "@/lib/views";
 
-type Props = { floor: number; layout: PlanLayout; room?: Room };
+type Props = { view: View; layout: PlanLayout; room?: Room };
 
 // Soft light from everywhere, evening sun from the terrace side, and a warm
 // ceiling lamp in the room the visitor stands in.
-export default function Lights({ floor, layout, room }: Props) {
+export default function Lights({ view, layout, room }: Props) {
   const area = room ? room.width * room.depth : 0;
   // On the plan it is always day. In a room, the light fits the view outside.
-  const night = room !== undefined && viewFrom(floor).night;
+  const night = room !== undefined && view.night;
 
   return (
     <>

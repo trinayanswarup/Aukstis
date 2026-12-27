@@ -6,8 +6,8 @@ apartment and request a booking.
 **The building is fictional.** The apartments, prices and descriptions are
 invented, and nothing here is for sale.
 
-**This project is AI-assisted.** Most of the code, the placeholder images and
-the texts were made with the help of AI.
+**This project is AI-assisted.** Most of the code, the placeholder images, the
+realistic room pictures and the texts were made with the help of AI.
 
 Built with Next.js, TypeScript, Tailwind and Supabase. It is meant to run on the
 free plans of Supabase and Vercel.
@@ -44,6 +44,8 @@ On Windows, keep the project in a folder with a short path, such as
 | `lib/planLayouts.ts`     | Rooms, doors, windows and furniture of each floor plan  |
 | `components/plan3d`      | Draws those layouts as a 3D model you can step into     |
 | `lib/views.ts`           | Which photo of Vilnius is behind the windows            |
+| `lib/roomPhotos.ts`      | Which floors have realistic pictures of the rooms       |
+| `lib/walkPath.ts`        | The way from one room to the next, through the doors    |
 | `lib/planRooms.ts`       | The clickable rooms on the flat floor plan images       |
 | `lib/getUnits.ts`        | Reads the units, or the saved copy if that fails        |
 | `app/actions.ts`         | Saves a booking                                         |
@@ -78,7 +80,15 @@ On Windows, keep the project in a folder with a short path, such as
 5. If you replace a floor plan image, make it 1430 × 850 and update the room
    positions in `lib/planRooms.ts`.
 
+6. For realistic pictures of a floor, make one of each room by day and one in the
+   evening, taken from the same spot as in the 3D room. Put them in a folder such
+   as `public/images/rooms/floor-9` and add the floor to `lib/roomPhotos.ts`.
+
 ## Photos
+
+The realistic pictures of floor 9 are not photos of a real apartment. They were
+made from our 3D rooms with Nano Banana Pro on Higgsfield, and the city in their
+windows is invented.
 
 The views from the windows are photos of Vilnius by
 [Jerzy Strzelecki](https://commons.wikimedia.org/wiki/File:Vilnius_-_view_from_Suba%C4%8Diaus_gatve_01(js).jpg) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0)) and

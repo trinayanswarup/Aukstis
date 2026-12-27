@@ -66,7 +66,13 @@ export default function FurniturePiece({ item }: { item: Furniture }) {
       return (
         <>
           <Box at={[x, 0.08, z]} size={[0.75, 0.34, 0.75]} color={RUST} material="linen" round={0.07} />
-          <Box at={[x + 0.57, 0.08, z]} size={[0.18, 0.68, 0.75]} color={RUST} material="linen" round={0.07} />
+          <Box
+            at={[item.faces === "right" ? x : x + 0.57, 0.08, z]}
+            size={[0.18, 0.68, 0.75]}
+            color={RUST}
+            material="linen"
+            round={0.07}
+          />
         </>
       );
 

@@ -3,8 +3,10 @@
 import { lazy, Suspense, useState } from "react";
 import { roomImages } from "@/lib/images";
 import { planLayouts } from "@/lib/planLayouts";
+import { hasPhotos, type Time } from "@/lib/roomPhotos";
 import { use3DReady } from "@/lib/use3DReady";
 import FlatImages from "./FlatImages";
+import RoomPhotos from "./RoomPhotos";
 
 const Apartment3D = lazy(() => import("./plan3d/Apartment3D"));
 
@@ -12,15 +14,25 @@ const Apartment3D = lazy(() => import("./plan3d/Apartment3D"));
 // plan or with the buttons at the bottom.
 export default function Gallery({ floor, bedrooms }: { floor: number; bedrooms: number }) {
   const [roomName, setRoomName] = useState<string | null>(null);
+  // The room the camera has reached. Until then, the photo of the room waits.
+  const [reachedRoom, setReachedRoom] = useState<string | null>(null);
+  const [time, setTime] = useState<Time>("day");
+  const [wantsPhotos, setWantsPhotos] = useState(true);
   const is3D = use3DReady();
+  const photosExist = hasPhotos(floor);
 
   const { rooms } = planLayouts[bedrooms];
   const room = rooms.find((room) => room.name === roomName);
   // For example all the bedrooms, when the visitor stands in one of them.
   const similarRooms = room ? rooms.filter((other) => other.image === room.image) : [];
 
+  const isThere = !is3D || reachedRoom === roomName;
+  const photoRoom = wantsPhotos && isThere ? roomName : null;
+  const roomsToLoad = [...new Set([reachedRoom, roomName])].filter((name) => name !== null);
+
   let hint = "";
-  if (is3D) hint = room ? "Drag to look around" : "Drag to turn, scroll to zoom, click a room to step inside";
+  if (room && photosExist && (wantsPhotos || !is3D)) hint = "";
+  else if (is3D) hint = room ? "Drag to look around" : "Drag to turn, scroll to zoom, click a room to step inside";
   else if (!room) hint = "Click a room to look inside";
 
   const flatImages = (
@@ -40,12 +52,41 @@ export default function Gallery({ floor, bedrooms }: { floor: number; bedrooms: 
               floor={floor}
               bedrooms={bedrooms}
               roomName={roomName}
+              time={photosExist ? time : undefined}
+              onArrive={setReachedRoom}
               onOpenRoom={setRoomName}
             />
           </Suspense>
         </div>
       ) : (
         flatImages
+      )}
+
+      {photosExist && (
+        <RoomPhotos floor={floor} rooms={roomsToLoad} shown={photoRoom} time={time} />
+      )}
+
+      {photosExist && room && (
+        <div className="absolute top-6 right-6 flex gap-2">
+          <Buttons>
+            <Choice selected={time === "day"} onClick={() => setTime("day")}>
+              Day
+            </Choice>
+            <Choice selected={time === "evening"} onClick={() => setTime("evening")}>
+              Evening
+            </Choice>
+          </Buttons>
+          {is3D && (
+            <Buttons>
+              <Choice selected={wantsPhotos} onClick={() => setWantsPhotos(true)}>
+                Photo
+              </Choice>
+              <Choice selected={!wantsPhotos} onClick={() => setWantsPhotos(false)}>
+                Look around in 3D
+              </Choice>
+            </Buttons>
+          )}
+        </div>
       )}
 
       {hint && room && (

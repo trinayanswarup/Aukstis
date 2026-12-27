@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { BackSide, CylinderGeometry, type Mesh, type MeshBasicMaterial } from "three";
-import { viewFrom, type View } from "@/lib/views";
+import type { View } from "@/lib/views";
 import { EYES } from "./heights";
 import { useGroundCloseness } from "./useGroundCloseness";
 import { usePhoto } from "./usePhoto";
@@ -8,12 +8,11 @@ import { usePhoto } from "./usePhoto";
 const RADIUS = 60;
 const HEIGHT = 110;
 
-type Props = { floor: number; x: number; z: number };
+type Props = { view: View; x: number; z: number };
 
 // The view behind the windows: a photo of Vilnius on the inside of a big ring
 // around the apartment. It fades in while the camera comes down into a room.
-export default function Outside({ floor, x, z }: Props) {
-  const view = viewFrom(floor);
+export default function Outside({ view, x, z }: Props) {
   const ring = useRef<Mesh>(null);
   const photo = usePhoto(view.photo);
 
