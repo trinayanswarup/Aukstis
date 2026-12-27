@@ -2,6 +2,7 @@ import Link from "next/link";
 import { formatPrice } from "@/lib/format";
 import type { Unit } from "@/lib/types";
 import BookingForm from "./BookingForm";
+import PhotoCredit from "./PhotoCredit";
 import Status from "./Status";
 
 type Props = { unit: Unit; hasFloorBelow: boolean; hasFloorAbove: boolean };
@@ -59,6 +60,7 @@ export default function UnitPanel({ unit, hasFloorBelow, hasFloorAbove }: Props)
       </dl>
 
       <BookingForm unit={unit} />
+      <PhotoCredit />
     </aside>
   );
 }

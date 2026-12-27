@@ -93,10 +93,11 @@ made from our 3D rooms with Nano Banana Pro on Higgsfield.
 
 The views from the windows are photos of Vilnius by
 [Jerzy Strzelecki](https://commons.wikimedia.org/wiki/File:Vilnius_-_view_from_Suba%C4%8Diaus_gatve_01(js).jpg) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0)) and
-[Diliff](https://commons.wikimedia.org/wiki/File:Vilnius_Old_Town_Skyline_at_dusk,_Lithuania_-_Diliff.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)), made smaller and
-mirrored. In the realistic pictures, the photo by Diliff is behind the windows,
+[David Iliff (Diliff)](https://commons.wikimedia.org/wiki/File:Vilnius_Old_Town_Skyline_at_dusk,_Lithuania_-_Diliff.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)), made smaller and
+mirrored. In the realistic pictures, the photo by David Iliff is behind the windows,
 made a little sharper at night and turned into a sunny day with AI. The day view
-and those pictures are therefore also CC BY-SA 3.0.
+and those pictures are therefore also CC BY-SA 3.0. His licence asks for credit near
+the pictures: that is `components/PhotoCredit.tsx`, so keep it on the floor pages.
 The wood, stone, tiles and linen are from [Poly Haven](https://polyhaven.com) (CC0).
 
 ## Put it online
