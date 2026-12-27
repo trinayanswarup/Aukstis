@@ -6,7 +6,7 @@ export type Time = "day" | "night";
 // The layouts that have pictures of every room, by day and at night. The number is
 // how many bedrooms the layout has. All floors with that layout share the pictures
 // in a folder such as public/images/rooms/2-bedroom.
-const layoutsWithPhotos = [1, 2];
+const layoutsWithPhotos = [1, 2, 3];
 
 export function hasPhotos(bedrooms: number) {
   return layoutsWithPhotos.includes(bedrooms);
