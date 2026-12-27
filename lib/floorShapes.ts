@@ -19,3 +19,15 @@ export const floorShapes: Record<number, string> = {
   11: "1108,242 1294,211 1362,258 1362,309 1190,331 1108,295",
   12: "1108,180 1294,145 1362,198 1362,258 1190,283 1108,242",
 };
+
+// Where a floor sits in the image: its left edge and its middle, in percent.
+export function floorPosition(floor: number) {
+  const points = floorShapes[floor].split(" ").map((point) => point.split(",").map(Number));
+  const xs = points.map(([x]) => x);
+  const ys = points.map(([, y]) => y);
+  return {
+    left: (Math.min(...xs) / IMAGE_WIDTH) * 100,
+    middleX: ((Math.min(...xs) + Math.max(...xs)) / 2 / IMAGE_WIDTH) * 100,
+    middleY: ((Math.min(...ys) + Math.max(...ys)) / 2 / IMAGE_HEIGHT) * 100,
+  };
+}

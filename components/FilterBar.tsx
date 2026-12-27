@@ -1,0 +1,96 @@
+import { formatPrice } from "@/lib/format";
+import type { Filters, Unit } from "@/lib/types";
+
+export const NO_FILTERS: Filters = {
+  maxPrice: null,
+  bedrooms: null,
+  onlyAvailable: false,
+};
+
+const PRICE_STEP = 10_000;
+
+type Props = {
+  units: Unit[];
+  filters: Filters;
+  matchCount: number;
+  onChange: (filters: Filters) => void;
+};
+
+export default function FilterBar({ units, filters, matchCount, onChange }: Props) {
+  const prices = units.map((unit) => unit.price_eur);
+  const lowestPrice = Math.ceil(Math.min(...prices) / PRICE_STEP) * PRICE_STEP;
+  const highestPrice = Math.ceil(Math.max(...prices) / PRICE_STEP) * PRICE_STEP;
+  const bedroomOptions = [...new Set(units.map((unit) => unit.bedrooms))].sort();
+  const availabilityIsKnown = units.every((unit) => unit.status !== "unknown");
+  const price = filters.maxPrice ?? highestPrice;
+  const anyFilterSet =
+    filters.maxPrice !== null || filters.bedrooms !== null || filters.onlyAvailable;
+
+  return (
+    <form
+      aria-label="Filter floors"
+      className="fixed inset-x-0 bottom-0 flex items-center gap-x-10 bg-ink px-8 py-4 max-[1150px]:gap-x-6"
+    >
+      <label className="flex items-center gap-3">
+        <span className="w-32">Up to {formatPrice(price)}</span>
+        <input
+          type="range"
+          min={lowestPrice}
+          max={highestPrice}
+          step={PRICE_STEP}
+          value={price}
+          onChange={(event) => {
+            const chosen = Number(event.target.value);
+            onChange({ ...filters, maxPrice: chosen === highestPrice ? null : chosen });
+          }}
+          className="w-40 accent-amber"
+        />
+      </label>
+
+      <fieldset className="flex items-center gap-3">
+        <legend className="float-left">Bedrooms</legend>
+        <div className="flex rounded-md bg-panel p-1">
+          {[null, ...bedroomOptions].map((option) => (
+            <label
+              key={option ?? "any"}
+              className="cursor-pointer rounded px-3 py-1 has-checked:bg-cloud has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-amber"
+            >
+              <input
+                type="radio"
+                name="bedrooms"
+                className="sr-only"
+                checked={filters.bedrooms === option}
+                onChange={() => onChange({ ...filters, bedrooms: option })}
+              />
+              {option ?? "Any"}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <label className={`flex items-center gap-2 ${availabilityIsKnown ? "" : "text-soft"}`}>
+        <input
+          type="checkbox"
+          checked={filters.onlyAvailable}
+          disabled={!availabilityIsKnown}
+          onChange={(event) => onChange({ ...filters, onlyAvailable: event.target.checked })}
+          className="size-4 accent-amber"
+        />
+        Available only
+      </label>
+
+      <p aria-live="polite" className="ml-auto">
+        {matchCount === 0
+          ? "No floors match"
+          : `${matchCount} of ${units.length} floors match`}
+      </p>
+      <button
+        type="button"
+        onClick={() => onChange(NO_FILTERS)}
+        className={`cursor-pointer underline underline-offset-4 hover:text-amber ${anyFilterSet ? "" : "invisible"}`}
+      >
+        Clear filters
+      </button>
+    </form>
+  );
+}

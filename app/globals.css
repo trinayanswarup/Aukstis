@@ -2,23 +2,36 @@
 
 /* The site's colours. Tailwind turns each one into classes such as bg-ink. */
 @theme {
-  --color-ink: #14241f;
-  --color-pine: #1f4035;
-  --color-muted: #51635d;
-  --color-line: #c8d3d0;
-  --color-mist: #e4ebea;
-  --color-paper: #f8faf9;
-  --color-amber: #eba62f;
-  --color-alert: #a3341f;
+  --color-ink: #10201f;
+  --color-panel: #182c2b;
+  --color-line: #3a504d;
+  --color-soft: #b4c4bf;
+  --color-cloud: #f3efe6;
+  --color-amber: #f2b552;
+  --color-rust: #f0936b;
   --font-sans: var(--font-familjen), sans-serif;
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-cloud);
 }
 
 :focus-visible {
   outline: 3px solid var(--color-amber);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+/* The building scene. The stage always keeps the shape of the image (16:9) and
+   grows until it covers the window, so the image and the floor shapes on top of
+   it stay lined up at every window size. */
+.scene {
+  container-type: size;
+  height: 100dvh;
+  min-height: 47vw;
+}
+
+.stage {
+  width: max(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
 }
