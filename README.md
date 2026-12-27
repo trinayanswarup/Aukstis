@@ -7,7 +7,7 @@ apartment and request a booking.
 invented, and nothing here is for sale.
 
 **This project is AI-assisted.** Most of the code, the placeholder images and
-the texts were made with Claude Code.
+the texts were made with the help of AI.
 
 Built with Next.js, TypeScript, Tailwind and Supabase. It is meant to run on the
 free plans of Supabase and Vercel.
