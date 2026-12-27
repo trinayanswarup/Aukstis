@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { roomImages } from "@/lib/images";
-import FloorPlan from "./FloorPlan";
+import PlanView from "./PlanView";
 
 const PLAN = "Floor plan";
 
@@ -20,13 +20,12 @@ export default function Gallery({ floor, bedrooms }: { floor: number; bedrooms: 
   return (
     <section aria-label="Images" className="relative overflow-hidden">
       <div aria-hidden={selected !== PLAN} className={fade(PLAN)}>
-        <FloorPlan
+        <PlanView
           floor={floor}
           bedrooms={bedrooms}
           visible={selected === PLAN}
           onOpenRoom={setSelected}
         />
-        <p className="absolute inset-x-0 bottom-20 text-center">Click a room to look inside</p>
       </div>
 
       {roomImages.map((image) => (

@@ -41,7 +41,9 @@ On Windows, keep the project in a folder with a short path, such as
 | `lib/filterUnits.ts`     | The filter logic                                        |
 | `lib/images.ts`          | The list of all images                                  |
 | `lib/floorShapes.ts`     | The clickable outline of each floor                     |
-| `lib/planRooms.ts`       | The clickable rooms on each floor plan                  |
+| `lib/planLayouts.ts`     | Rooms, doors, windows and furniture of each floor plan  |
+| `components/plan3d`      | Draws those layouts as a 3D model                       |
+| `lib/planRooms.ts`       | The clickable rooms on the flat floor plan images       |
 | `lib/getUnits.ts`        | Reads the units, or the saved copy if that fails        |
 | `app/actions.ts`         | Saves a booking                                         |
 | `supabase/schema.sql`    | Tables, access rules and the booking function           |
@@ -66,8 +68,11 @@ On Windows, keep the project in a folder with a short path, such as
    The tower image should be 16:9, for example 1920 × 1080.
 2. Redraw the outlines in `lib/floorShapes.ts`. Each floor is a list of "x,y"
    points measured in a 1920 × 1080 image.
-3. If you replace a floor plan, make it 1430 × 850 and update the room positions
-   in `lib/planRooms.ts`.
+3. The 3D floor plans are not images. To change one, edit its rooms, doors,
+   windows and furniture in `lib/planLayouts.ts`. All sizes are in metres.
+4. The flat floor plan images show while the 3D model loads, and in browsers
+   that can't show 3D. If you replace one, make it 1430 × 850 and update the
+   room positions in `lib/planRooms.ts`.
 
 ## Put it online
 
