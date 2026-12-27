@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check": "next typegen && tsc --noEmit && eslint .",
+    "units:seed": "node scripts/make-seed.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
