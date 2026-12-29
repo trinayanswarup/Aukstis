@@ -35,7 +35,7 @@ export default function FilterBar({
   return (
     <form
       aria-label="Filter floors"
-      className="fixed inset-x-0 bottom-0 flex flex-wrap items-center gap-x-10 gap-y-2 bg-ink px-8 py-4 whitespace-nowrap"
+      className="glass fixed inset-x-5 bottom-5 flex flex-wrap items-center gap-x-10 gap-y-2 rounded-xl px-7 py-3 whitespace-nowrap"
     >
       <label className="flex items-center gap-3">
         <span className="w-32">Up to {formatPrice(price)}</span>
@@ -55,11 +55,11 @@ export default function FilterBar({
 
       <fieldset className="flex items-center gap-3">
         <legend className="float-left">Bedrooms</legend>
-        <div className="flex rounded-md bg-panel p-1">
+        <div className="flex rounded-lg border border-cloud/10 p-1">
           {[null, ...bedroomOptions].map((option) => (
             <label
               key={option ?? "any"}
-              className="cursor-pointer rounded px-3 py-1 has-checked:bg-cloud has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-amber"
+              className="cursor-pointer rounded-md px-3 py-1 transition-colors duration-300 hover:bg-cloud/10 has-checked:bg-cloud has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-amber"
             >
               <input
                 type="radio"

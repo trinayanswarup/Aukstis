@@ -12,7 +12,7 @@ export type Room = Area & {
   // Which image to open. It must be a name from roomImages in lib/images.ts.
   // Rooms without an image can't be clicked.
   image?: string;
-  // Where you stand when you step into the room, and the spot you look at.
+  // Where you stand in the realistic picture of the room, and the spot you look at first.
   view?: Line;
 };
 
@@ -23,9 +23,6 @@ export type Furniture =
   | ({ kind: "rug"; color: string } & Area)
   | ({ kind: "counter"; wallCabinets?: boolean } & Area)
   | ({ kind: "closet" | "vanity" | "bath" | "shower" | "table" } & Area)
-  // A picture on a wall. x, z is its middle, on the surface of the wall, and
-  // "along" says which way the wall runs.
-  | { kind: "painting"; x: number; z: number; width: number; along: "x" | "z"; art: "hills" | "shapes" | "river" }
   | { kind: "bed"; x: number; z: number; width: number; pillows: "back" | "front"; color: string }
   | { kind: "chair"; x: number; z: number; faces?: "left" | "right" }
   | { kind: "sofa" | "coffeeTable" | "toilet" | "plant"; x: number; z: number };
@@ -84,8 +81,6 @@ export const planLayouts: Record<number, PlanLayout> = {
       { kind: "toilet", x: 8.8, z: 7.2 },
       { kind: "vanity", x: 8.58, z: 5.7, width: 0.4, depth: 1.1 },
       { kind: "closet", x: 6.58, z: 5.6, width: 0.4, depth: 2 },
-      { kind: "painting", x: 6.43, z: 2.4, width: 1.2, along: "z", art: "hills" },
-      { kind: "painting", x: 10.86, z: 2.4, width: 1, along: "z", art: "river" },
     ],
   },
   2: {
@@ -134,9 +129,6 @@ export const planLayouts: Record<number, PlanLayout> = {
       { kind: "vanity", x: 5.08, z: 6.4, width: 0.5, depth: 1.2 },
       { kind: "bed", x: 9.6, z: 6.8, width: 1.6, pillows: "front", color: "#c98f6a" },
       { kind: "closet", x: 8.08, z: 6.4, width: 0.6, depth: 2.2 },
-      { kind: "painting", x: 6.93, z: 2.6, width: 1.2, along: "z", art: "river" },
-      { kind: "painting", x: 12.86, z: 2.2, width: 1.2, along: "z", art: "hills" },
-      { kind: "painting", x: 12.86, z: 7.6, width: 1, along: "z", art: "shapes" },
     ],
   },
   3: {
@@ -193,10 +185,6 @@ export const planLayouts: Record<number, PlanLayout> = {
       { kind: "shower", x: 11.58, z: 8.9, width: 1.2, depth: 0.95 },
       { kind: "toilet", x: 13.3, z: 9.1 },
       { kind: "vanity", x: 11.58, z: 7.1, width: 0.4, depth: 1.2 },
-      { kind: "painting", x: 6.93, z: 2.8, width: 1.2, along: "z", art: "shapes" },
-      { kind: "painting", x: 7.07, z: 1.9, width: 1, along: "z", art: "hills" },
-      { kind: "painting", x: 10.57, z: 1.9, width: 1, along: "z", art: "river" },
-      { kind: "painting", x: 7.57, z: 8.3, width: 1.1, along: "z", art: "shapes" },
     ],
   },
   4: {
@@ -257,11 +245,6 @@ export const planLayouts: Record<number, PlanLayout> = {
       { kind: "shower", x: 14.08, z: 9.4, width: 1, depth: 0.95 },
       { kind: "toilet", x: 15.4, z: 9.6 },
       { kind: "vanity", x: 14.08, z: 7.6, width: 0.4, depth: 1.2 },
-      { kind: "painting", x: 6.93, z: 3, width: 1.2, along: "z", art: "hills" },
-      { kind: "painting", x: 7.07, z: 2, width: 1.1, along: "z", art: "river" },
-      { kind: "painting", x: 11.57, z: 2, width: 1.1, along: "z", art: "shapes" },
-      { kind: "painting", x: 7.57, z: 8.8, width: 1.1, along: "z", art: "hills" },
-      { kind: "painting", x: 10.82, z: 8.8, width: 1.1, along: "z", art: "river" },
     ],
   },
 };

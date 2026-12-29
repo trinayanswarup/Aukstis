@@ -10,8 +10,8 @@ const RUST = "#c9713f";
 const WHITE = "#fbf5ea";
 const METAL = "#b9b4ac";
 
-export const CLOSET = 1.15; // The height of a closet on the plan.
-export const CLOSET_COLOR = "#75533d";
+const CLOSET = 1.15; // Lower than a real closet, so you can see over it.
+const CLOSET_COLOR = "#75533d";
 
 // Draws one piece of furniture out of a few boxes.
 export default function FurniturePiece({ item }: { item: Furniture }) {
@@ -104,9 +104,6 @@ export default function FurniturePiece({ item }: { item: Furniture }) {
         </>
       );
 
-    case "painting":
-      return null; // Too high for the plan. See FurnitureTop.
-
     case "toilet":
       return (
         <>
@@ -141,7 +138,7 @@ const LEAVES: [number, number, number, number, string][] = [
 ];
 
 // Thin dark lines that divide a long cabinet into doors about 60 cm wide.
-export function Fronts({ x, z, width, depth, from, to }: Area & { from: number; to: number }) {
+function Fronts({ x, z, width, depth, from, to }: Area & { from: number; to: number }) {
   const alongX = width > depth;
   const long = alongX ? width : depth;
   const doors = Math.max(1, Math.round(long / 0.6));
@@ -160,7 +157,7 @@ export function Fronts({ x, z, width, depth, from, to }: Area & { from: number; 
 }
 
 // A glass pane in front of the shower. It is open on the right side.
-export function ShowerGlass({ x, z, width, from, to }: Area & { from: number; to: number }) {
+function ShowerGlass({ x, z, width, from, to }: Area & { from: number; to: number }) {
   return (
     <>
       <Glass at={[x, from, z]} size={[width, to - from, 0.015]} />

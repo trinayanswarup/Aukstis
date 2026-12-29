@@ -7,14 +7,13 @@ import Surface from "./Surface";
 type Props = {
   room: Room;
   active: boolean;
-  clickable: boolean;
   onPoint: (name: string | null) => void;
   onOpenRoom: (name: string) => void;
 };
 
 // The floor of one room. Rooms that have an image light up when you point at
-// them, and open the image when you click.
-export default function RoomFloor({ room, active, clickable, onPoint, onOpenRoom }: Props) {
+// them, and open when you click.
+export default function RoomFloor({ room, active, onPoint, onOpenRoom }: Props) {
   const { name, x, z, width, depth, floor, image } = room;
   const middleX = x + width / 2;
   const middleZ = z + depth / 2;
@@ -35,7 +34,7 @@ export default function RoomFloor({ room, active, clickable, onPoint, onOpenRoom
         <meshBasicMaterial map={shadow} transparent depthWrite={false} />
       </mesh>
 
-      {image && clickable && (
+      {image && (
         // An invisible box that fills the room, so furniture is clickable too.
         <mesh
           position={[middleX, 0.62, middleZ]}
@@ -51,7 +50,7 @@ export default function RoomFloor({ room, active, clickable, onPoint, onOpenRoom
           }}
         >
           <boxGeometry args={[width - 0.16, 1.18, depth - 0.16]} />
-          <meshBasicMaterial color="#f2b552" transparent opacity={active ? 0.3 : 0} depthWrite={false} />
+          <meshBasicMaterial color="#e5bd74" transparent opacity={active ? 0.3 : 0} depthWrite={false} />
         </mesh>
       )}
     </>

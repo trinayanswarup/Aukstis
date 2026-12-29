@@ -80,14 +80,14 @@ export default function BuildingView({ units }: { units: Unit[] }) {
       {/* Darkens the sky in the corner, so the title stays easy to read. */}
       <div className="pointer-events-none absolute top-0 left-0 h-144 w-240 bg-radial-[at_top_left] from-ink/80 to-transparent to-70%" />
       <header className="pointer-events-none absolute top-8 left-8 max-w-44 min-[1150px]:max-w-xs">
-        <h1 className="text-6xl font-semibold tracking-tight">Aukštis</h1>
-        <p className="mt-3 text-xl">Twelve apartments above Vilnius, one on each floor.</p>
-        <p className="mt-1">Point at a floor to see it. Click to go inside.</p>
+        <h1 className="font-display text-7xl">Aukštis</h1>
+        <p className="mt-4 text-xl leading-snug">Twelve apartments above Vilnius, one on each floor.</p>
+        <p className="mt-2 text-soft">Point at a floor to see it. Click to go inside.</p>
       </header>
       <div className="pointer-events-none absolute top-8 right-8 w-64 text-right">
         <p>This building is fictional.</p>
         {databaseIsDown && (
-          <p role="status" className="mt-4 rounded-md bg-ink px-4 py-3 text-left">
+          <p role="status" className="glass mt-4 rounded-lg px-4 py-3 text-left">
             Booking is off right now because we can&apos;t reach our database.
             You can still look around.
           </p>

@@ -7,9 +7,10 @@
   --color-line: #3a504d;
   --color-soft: #b4c4bf;
   --color-cloud: #f3efe6;
-  --color-amber: #f2b552;
+  --color-amber: #e5bd74;
   --color-rust: #f0936b;
   --font-sans: var(--font-familjen), sans-serif;
+  --font-display: var(--font-marcellus), serif;
 }
 
 html {
@@ -25,6 +26,36 @@ body {
   :focus-visible {
     outline: 3px solid var(--color-amber);
     outline-offset: 3px;
+  }
+}
+
+/* The bars and labels on top of pictures. They are see-through, but not blurred:
+   blurring what is behind them is slow on computers without a graphics card. */
+@utility glass {
+  border: 1px solid color-mix(in srgb, var(--color-cloud) 14%, transparent);
+  background: color-mix(in srgb, var(--color-ink) 82%, transparent);
+}
+
+/* The hint in a room goes away after a few seconds. */
+.hint {
+  animation: leave 600ms 5s ease-in forwards;
+}
+
+/* For messages that would only flash when everything is fast. */
+.appear-late {
+  animation: appear 300ms 600ms ease-out backwards;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 

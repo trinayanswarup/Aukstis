@@ -12,7 +12,7 @@ type Props = {
 // The floor plan image, with an invisible button on top of each room.
 export default function FloorPlan({ floor, bedrooms, visible, onOpenRoom }: Props) {
   return (
-    <div className="plan-area absolute inset-x-6 top-6 bottom-28 flex items-center justify-center">
+    <div className="plan-area absolute inset-x-6 top-20 bottom-28 flex items-center justify-center">
       <div className="plan relative">
         <Image
           src={floorPlanImage(bedrooms)}

@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import Gallery from "@/components/Gallery";
-import UnitPanel from "@/components/UnitPanel";
+import FloorView from "@/components/FloorView";
 import { floorShapes } from "@/lib/floorShapes";
 import { getUnits } from "@/lib/getUnits";
 
@@ -39,13 +38,10 @@ async function Floor({ floor }: { floor: number }) {
   if (!unit) notFound();
 
   return (
-    <main className="grid h-dvh grid-cols-[1fr_400px]">
-      <Gallery floor={unit.floor} bedrooms={unit.bedrooms} />
-      <UnitPanel
-        unit={unit}
-        hasFloorBelow={units.some((other) => other.floor === floor - 1)}
-        hasFloorAbove={units.some((other) => other.floor === floor + 1)}
-      />
-    </main>
+    <FloorView
+      unit={unit}
+      hasFloorBelow={units.some((other) => other.floor === floor - 1)}
+      hasFloorAbove={units.some((other) => other.floor === floor + 1)}
+    />
   );
 }

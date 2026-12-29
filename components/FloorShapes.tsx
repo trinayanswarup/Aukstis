@@ -23,8 +23,8 @@ export default function FloorShapes({
   const fromTheTop = units.toSorted((a, b) => b.floor - a.floor);
 
   function shapeStyle(floor: number) {
-    if (floor === activeFloor) return "fill-amber/45 stroke-amber";
-    if (!matchingFloors.has(floor)) return "fill-ink/80 stroke-transparent";
+    if (floor === activeFloor) return "fill-amber/30 stroke-amber";
+    if (!matchingFloors.has(floor)) return "fill-ink/75 stroke-transparent";
     return "fill-transparent stroke-transparent";
   }
 
@@ -47,9 +47,9 @@ export default function FloorShapes({
         >
           <polygon
             points={floorShapes[unit.floor]}
-            strokeWidth={3}
+            strokeWidth={2}
             strokeLinejoin="round"
-            className={`transition-colors duration-200 ${shapeStyle(unit.floor)}`}
+            className={`transition-colors duration-500 ease-out ${shapeStyle(unit.floor)}`}
           />
         </a>
       ))}

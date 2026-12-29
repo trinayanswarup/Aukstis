@@ -11,7 +11,7 @@ type Props = {
 // works with the keyboard. LabelPositions keeps it in the right place.
 export default function RoomLabel({ room, active, onPoint, onOpenRoom }: Props) {
   const { name, image } = room;
-  const look = "absolute top-0 left-0 rounded px-2 py-0.5 text-sm whitespace-nowrap";
+  const look = "absolute top-0 left-0 rounded-md px-2.5 py-1 text-sm transition-colors duration-300 whitespace-nowrap";
 
   if (!image) {
     return (

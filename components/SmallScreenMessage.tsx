@@ -2,7 +2,7 @@
 export default function SmallScreenMessage() {
   return (
     <main className="flex min-h-dvh flex-col justify-center gap-3 bg-ink px-8 min-[900px]:hidden">
-      <h1 className="text-4xl font-semibold">Aukštis</h1>
+      <h1 className="font-display text-5xl">Aukštis</h1>
       <p className="max-w-xs text-lg">
         This site is best viewed on a computer. Please open it in a wider
         window.

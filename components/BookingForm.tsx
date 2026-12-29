@@ -12,9 +12,9 @@ const problems: Partial<Record<BookingResult["outcome"], string>> = {
 };
 
 const inputStyle =
-  "mt-1 block w-full rounded-md border border-line bg-ink px-3 py-2 text-cloud";
+  "mt-1 block w-full rounded-lg border border-line bg-ink px-3 py-2 text-cloud";
 const buttonStyle =
-  "w-full cursor-pointer rounded-md bg-amber px-5 py-3 text-lg font-semibold text-ink hover:bg-cloud disabled:cursor-wait disabled:opacity-60";
+  "w-full cursor-pointer rounded-lg bg-amber px-5 py-3.5 text-lg font-medium text-ink transition-colors duration-300 hover:bg-cloud disabled:cursor-wait disabled:opacity-60";
 
 export default function BookingForm({ unit }: { unit: Unit }) {
   const [open, setOpen] = useState(false);
@@ -22,7 +22,7 @@ export default function BookingForm({ unit }: { unit: Unit }) {
 
   if (result.outcome === "booked") {
     return (
-      <p role="status" className="rounded-md bg-ink p-4">
+      <p role="status" className="rounded-lg bg-ink/70 p-4">
         <strong className="block text-xl">Floor {unit.floor} is reserved for you</strong>
         Thank you, {result.name}. Your booking request is saved.
       </p>
@@ -30,7 +30,7 @@ export default function BookingForm({ unit }: { unit: Unit }) {
   }
   if (result.outcome === "taken") {
     return (
-      <p role="alert" className="rounded-md bg-ink p-4">
+      <p role="alert" className="rounded-lg bg-ink/70 p-4">
         <strong className="block text-xl">Someone else booked this floor first</strong>
         Your details were not saved. Please choose another floor.
       </p>
@@ -38,13 +38,13 @@ export default function BookingForm({ unit }: { unit: Unit }) {
   }
   if (unit.status === "unknown") {
     return (
-      <p className="rounded-md bg-ink p-4">
+      <p className="rounded-lg bg-ink/70 p-4">
         Booking is off right now because we can&apos;t reach our database. Please try again later.
       </p>
     );
   }
   if (unit.status === "reserved") {
-    return <p className="rounded-md bg-ink p-4">This floor is already reserved.</p>;
+    return <p className="rounded-lg bg-ink/70 p-4">This floor is already reserved.</p>;
   }
   if (!open) {
     return (
