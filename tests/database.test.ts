@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type { Client } from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import units from "@/data/units.json";
@@ -118,6 +119,62 @@ describe("booking", () => {
     await book(visitor, 1);
     await owner.query("delete from bookings where floor = 1");
     expect(await statusOf(1)).toBe("available");
+  });
+});
+
+describe("one booking per email address", () => {
+  test("a second floor with the same address is refused and stays available", async () => {
+    expect(await book(visitor, 1)).toBe("booked");
+    expect(await book(visitor, 2)).toBe("email_used");
+    expect(await statusOf(2)).toBe("available");
+  });
+
+  test("capital letters don't get around it", async () => {
+    await book(visitor, 1, "ona@example.com");
+    expect(await book(visitor, 2, "ONA@Example.com")).toBe("email_used");
+  });
+
+  test("one address books 8 floors at the same moment and gets exactly one", async () => {
+    const floors = [1, 2, 3, 5, 6, 8, 9, 11];
+    const tabs = await Promise.all(floors.map(() => database.connect("anon")));
+    const answers = await Promise.all(tabs.map((tab, i) => book(tab, floors[i])));
+    await Promise.all(tabs.map((tab) => tab.end()));
+
+    expect(answers.filter((answer) => answer === "booked")).toHaveLength(1);
+    expect(answers.filter((answer) => answer === "email_used")).toHaveLength(7);
+    const reserved = await owner.query(
+      "select floor from units where status = 'reserved' and floor = any($1)", [floors]);
+    const saved = await owner.query("select floor from bookings");
+    expect(reserved.rows).toEqual(saved.rows);
+    expect(saved.rows).toHaveLength(1);
+  });
+
+  test("the rule holds even without book_unit", async () => {
+    await owner.query("insert into bookings (floor, name, email) values (1, 'Ona', 'ona@example.com')");
+    await expect(
+      owner.query("insert into bookings (floor, name, email) values (2, 'Ona', 'Ona@example.com')"),
+    ).rejects.toThrow("bookings_email_key");
+  });
+
+  test("after deleting the booking, the address can book again", async () => {
+    await book(visitor, 1);
+    await owner.query("delete from bookings where floor = 1");
+    expect(await book(visitor, 2)).toBe("booked");
+  });
+
+  test("the update file gives an older database the same rule", async () => {
+    const source = "select prosrc from pg_proc where proname = 'book_unit'";
+    const wanted = await owner.query(source);
+    await owner.query(`
+      drop index bookings_email_key;
+      create or replace function book_unit(p_floor int, p_name text, p_email text, p_message text)
+      returns text language sql security definer as $$ select 'old' $$;
+    `);
+    await owner.query(readFileSync("supabase/updates/one-booking-per-email.sql", "utf8"));
+
+    expect((await owner.query(source)).rows).toEqual(wanted.rows);
+    expect(await book(visitor, 1)).toBe("booked");
+    expect(await book(visitor, 2)).toBe("email_used");
   });
 });
 

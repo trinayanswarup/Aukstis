@@ -53,20 +53,23 @@ On Windows, keep the project in a folder with a short path, such as
 | `lib/getUnits.ts`        | Reads the units, or the saved copy if that fails        |
 | `app/actions.ts`         | Saves a booking                                         |
 | `supabase/schema.sql`    | Tables, access rules and the booking function           |
+| `supabase/updates`       | Changes for a database that already exists              |
 | `data/units.json`        | Starting data and backup copy of the units              |
 
 ## How booking works
 
 - The first request reserves the apartment at once. A `unique` rule in the
   database makes a second booking for the same floor impossible.
+- Each email address can book one floor. A second `unique` rule enforces this.
 - Visitors can't read, change or delete bookings. They can only call the
-  `book_unit` function, which answers "booked" or "taken".
+  `book_unit` function, which answers "booked", "taken" or "email_used".
 - To cancel, delete the row from `bookings` in the Supabase dashboard. The
   apartment becomes available again by itself.
 - If the database can't be reached, the site shows the saved copy, says that
   availability is unknown and turns booking off.
-- There is no spam protection, and email addresses aren't verified. That is fine
-  for a demo but not for a real building.
+- Email addresses aren't verified, so someone could still invent addresses to
+  book more floors. The form also shows whether an address already has a booking.
+  That is fine for a demo but not for a real building.
 
 ## Use your own images
 

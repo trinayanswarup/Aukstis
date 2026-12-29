@@ -5,6 +5,7 @@
 import { createClient } from "@supabase/supabase-js";
 
 const TEST_FLOOR = 1;
+const SECOND_FLOOR = 2;
 const { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } = process.env;
 const visitor = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
@@ -31,6 +32,13 @@ const answers = await Promise.all(
 const booked = answers.filter((answer) => answer.data === "booked").length;
 const taken = answers.filter((answer) => answer.data === "taken").length;
 report(booked === 1 && taken === 9, `10 bookings at once: ${booked} booked, ${taken} refused`);
+
+const second = await visitor.rpc("book_unit", { ...booking, p_floor: SECOND_FLOOR });
+report(second.data === "email_used", "The same email address can't book a second floor");
+if (second.data === "booked") {
+  console.log(`      Floor ${SECOND_FLOOR} is now booked too. Delete that test booking as well, then run`);
+  console.log("      supabase/updates/one-booking-per-email.sql in the SQL editor.");
+}
 
 const bookings = await visitor.from("bookings").select("*");
 report(bookings.error !== null, "Visitors can't read bookings");

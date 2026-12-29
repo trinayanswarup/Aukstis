@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { connectToDatabase } from "@/lib/database";
 
 export type BookingResult = {
-  outcome: "none" | "booked" | "taken" | "invalid" | "failed";
+  outcome: "none" | "booked" | "taken" | "email_used" | "invalid" | "failed";
   // What the visitor typed, so the form can show it again after a problem.
   name: string;
   email: string;
@@ -39,7 +39,7 @@ export async function bookUnit(
     if (error) throw error;
 
     revalidatePath("/", "layout"); // Show the new availability on every page.
-    return { outcome: data === "booked" ? "booked" : "taken", ...details };
+    return { outcome: data as "booked" | "taken" | "email_used", ...details };
   } catch (error) {
     // Log only the error code. The full error could contain the visitor's details.
     console.error("Booking failed. Code:", (error as { code?: string }).code || "no answer");

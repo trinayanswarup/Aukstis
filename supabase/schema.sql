@@ -23,6 +23,9 @@ create table public.bookings (
   created_at timestamptz not null default now()
 );
 
+-- One booking per email address. "lower" makes Ona@... and ona@... the same.
+create unique index bookings_email_key on public.bookings (lower(email));
+
 -- 2. WHO MAY DO WHAT ----------------------------------------------------------
 -- "anon" is the role Supabase gives to website visitors.
 -- We take every permission away first, then give back only what is needed.
@@ -37,8 +40,8 @@ grant select on public.units to anon;
 create policy "Visitors can read units" on public.units for select to anon using (true);
 
 -- 3. BOOKING ------------------------------------------------------------------
--- The only way a visitor can book. It returns 'booked' or 'taken', and never
--- anything about another booking.
+-- The only way a visitor can book. It returns 'booked', 'taken' or
+-- 'email_used', and never any details of another booking.
 --
 -- "security definer" lets the function write to tables the visitor can't touch.
 
@@ -48,6 +51,8 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  broken_rule text;
 begin
   -- If two people book at the same moment, the second waits here until the
   -- first has finished, and then finds the unit is no longer available.
@@ -63,8 +68,12 @@ begin
 
   return 'booked';
 exception
-  -- The unique rule on bookings.floor said no.
+  -- A unique rule said no. This also undoes the "reserved" above.
   when unique_violation then
+    get stacked diagnostics broken_rule = constraint_name;
+    if broken_rule = 'bookings_email_key' then
+      return 'email_used';
+    end if;
     return 'taken';
 end;
 $$;

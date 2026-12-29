@@ -8,6 +8,7 @@ const START: BookingResult = { outcome: "none", name: "", email: "", message: ""
 
 const problems: Partial<Record<BookingResult["outcome"], string>> = {
   invalid: "Please check your name and email address.",
+  email_used: "This email address already has a booking. Each address can book one floor.",
   failed: "We couldn't save your booking. Please try again in a few minutes.",
 };
 
@@ -80,7 +81,7 @@ export default function BookingForm({ unit }: { unit: Unit }) {
         {sending ? "Sending…" : "Send booking request"}
       </button>
       <p className="text-sm text-soft">
-        The building is fictional, so nobody will contact you. Your details are
+        One booking per email address. The building is fictional, so nobody will contact you. Your details are
         saved in this demo&apos;s database and other visitors can&apos;t see them.
       </p>
     </form>
