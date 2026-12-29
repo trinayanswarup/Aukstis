@@ -5,6 +5,7 @@ import { IconButton } from "./Buttons";
 import FloorArrows from "./FloorArrows";
 import PhotoCredit from "./PhotoCredit";
 import Status from "./Status";
+import UnitFacts from "./UnitFacts";
 
 type Props = {
   unit: Unit;
@@ -16,13 +17,6 @@ type Props = {
 
 // Everything about one apartment, and the way to book it. Visitors can hide it.
 export default function UnitPanel({ unit, open, onHide, hasFloorBelow, hasFloorAbove }: Props) {
-  const facts = [
-    ["Bedrooms", unit.bedrooms],
-    ["Bathrooms", unit.bathrooms],
-    ["Living area", `${unit.area_m2} m²`],
-    ["Terrace", `${unit.terrace_m2} m²`],
-  ];
-
   return (
     <aside
       aria-label={`About floor ${unit.floor}`}
@@ -47,14 +41,7 @@ export default function UnitPanel({ unit, open, onHide, hasFloorBelow, hasFloorA
 
       <p className="mt-4 text-lg leading-relaxed text-pretty text-soft">{unit.description}</p>
 
-      <dl className="mt-6">
-        {facts.map(([name, value]) => (
-          <div key={name} className="flex justify-between border-t border-line/70 py-2.5">
-            <dt className="text-soft">{name}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <UnitFacts unit={unit} />
 
       <div className="mt-5 mb-8">
         <BookingForm unit={unit} />

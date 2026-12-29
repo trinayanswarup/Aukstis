@@ -14,7 +14,7 @@ export default function Scene({ children, className = "", style }: Props) {
   return (
     <div className="scene relative overflow-hidden">
       <div
-        className={`stage absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ${className}`}
+        className={`stage absolute ${className}`}
         style={style}
       >
         <Image
@@ -22,7 +22,8 @@ export default function Scene({ children, className = "", style }: Props) {
           alt="The Aukštis tower at dusk, with the Vilnius Old Town across the river"
           fill
           preload
-          sizes="100vw"
+          // Phones have very sharp screens, and don't need the largest file.
+          sizes="(max-width: 899px) and (min-resolution: 2dppx) 75vh, max(100vw, 178vh)"
         />
         {children}
       </div>

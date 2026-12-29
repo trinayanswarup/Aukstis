@@ -7,12 +7,14 @@ type Props = {
   bedrooms: number;
   visible: boolean;
   onOpenRoom: (name: string) => void;
+  // Where the plan goes.
+  className: string;
 };
 
 // The floor plan image, with an invisible button on top of each room.
-export default function FloorPlan({ floor, bedrooms, visible, onOpenRoom }: Props) {
+export default function FloorPlan({ floor, bedrooms, visible, onOpenRoom, className }: Props) {
   return (
-    <div className="plan-area absolute inset-x-6 top-20 bottom-28 flex items-center justify-center">
+    <div className={`plan-area absolute flex items-center justify-center ${className}`}>
       <div className="plan relative">
         <Image
           src={floorPlanImage(bedrooms)}

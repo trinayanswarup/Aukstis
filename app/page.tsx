@@ -1,7 +1,9 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 import BuildingView from "@/components/BuildingView";
+import PhoneBuilding from "@/components/phone/PhoneBuilding";
 import Scene from "@/components/Scene";
+import ScreenSwitch from "@/components/ScreenSwitch";
 import { getUnits } from "@/lib/getUnits";
 
 export default function BuildingPage() {
@@ -15,5 +17,10 @@ export default function BuildingPage() {
 
 async function Building() {
   await connection(); // Load fresh units on every visit.
-  return <BuildingView units={await getUnits()} />;
+  const units = await getUnits();
+  return (
+    <ScreenSwitch phone={<PhoneBuilding units={units} />}>
+      <BuildingView units={units} />
+    </ScreenSwitch>
+  );
 }

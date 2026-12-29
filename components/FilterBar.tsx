@@ -1,11 +1,6 @@
 import { formatPrice } from "@/lib/format";
 import type { Filters, Unit } from "@/lib/types";
-
-export const NO_FILTERS: Filters = {
-  maxPrice: null,
-  bedrooms: null,
-  onlyAvailable: false,
-};
+import { NO_FILTERS } from "@/lib/useFilters";
 
 const PRICE_STEP = 10_000;
 
@@ -15,6 +10,7 @@ type Props = {
   matchCount: number;
   availabilityIsKnown: boolean;
   onChange: (filters: Filters) => void;
+  className: string;
 };
 
 export default function FilterBar({
@@ -23,6 +19,7 @@ export default function FilterBar({
   matchCount,
   availabilityIsKnown,
   onChange,
+  className,
 }: Props) {
   const prices = units.map((unit) => unit.price_eur);
   const lowestPrice = Math.ceil(Math.min(...prices) / PRICE_STEP) * PRICE_STEP;
@@ -35,10 +32,10 @@ export default function FilterBar({
   return (
     <form
       aria-label="Filter floors"
-      className="glass fixed inset-x-5 bottom-5 flex flex-wrap items-center gap-x-10 gap-y-2 rounded-xl px-7 py-3 whitespace-nowrap"
+      className={`flex flex-wrap items-center gap-x-10 whitespace-nowrap ${className}`}
     >
-      <label className="flex items-center gap-3">
-        <span className="w-32">Up to {formatPrice(price)}</span>
+      <label className="flex max-w-full items-center gap-3">
+        <span className="w-32 shrink-0">Up to {formatPrice(price)}</span>
         <input
           type="range"
           min={lowestPrice}
@@ -49,7 +46,7 @@ export default function FilterBar({
             const chosen = Number(event.target.value);
             onChange({ ...filters, maxPrice: chosen === highestPrice ? null : chosen });
           }}
-          className="w-40 accent-amber"
+          className="w-40 min-w-0 accent-amber"
         />
       </label>
 
@@ -59,7 +56,7 @@ export default function FilterBar({
           {[null, ...bedroomOptions].map((option) => (
             <label
               key={option ?? "any"}
-              className="cursor-pointer rounded-md px-3 py-1 transition-colors duration-300 hover:bg-cloud/10 has-checked:bg-cloud has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-amber"
+              className="cursor-pointer rounded-md px-3 py-1 pointer-coarse:py-2 transition-colors duration-300 hover:bg-cloud/10 has-checked:bg-cloud has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-amber"
             >
               <input
                 type="radio"
@@ -93,7 +90,7 @@ export default function FilterBar({
       <button
         type="button"
         onClick={() => onChange(NO_FILTERS)}
-        className={`cursor-pointer underline underline-offset-4 hover:text-amber ${anyFilterSet ? "" : "invisible"}`}
+        className={`cursor-pointer underline underline-offset-4 hover:text-amber ${anyFilterSet ? "" : "invisible hidden wide:block"}`}
       >
         Clear filters
       </button>

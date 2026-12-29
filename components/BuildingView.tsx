@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
-import { filterUnits } from "@/lib/filterUnits";
 import { floorPosition } from "@/lib/floorShapes";
 import type { Unit } from "@/lib/types";
-import FilterBar, { NO_FILTERS } from "./FilterBar";
+import { useFilters } from "@/lib/useFilters";
+import FilterBar from "./FilterBar";
 import FloorLabel from "./FloorLabel";
 import FloorShapes from "./FloorShapes";
 import Scene from "./Scene";
@@ -14,15 +14,10 @@ const ZOOM_TIME = 600; // milliseconds
 
 export default function BuildingView({ units }: { units: Unit[] }) {
   const router = useRouter();
-  const [filters, setFilters] = useState(NO_FILTERS);
+  const { filters, setFilters, databaseIsDown, matchingUnits } = useFilters(units);
   const [activeFloor, setActiveFloor] = useState<number | null>(null);
   const [openingFloor, setOpeningFloor] = useState<number | null>(null);
 
-  // See lib/getUnits.ts: "unknown" means we are showing the saved copy.
-  const databaseIsDown = units.some((unit) => unit.status === "unknown");
-  const activeFilters = databaseIsDown ? { ...filters, onlyAvailable: false } : filters;
-
-  const matchingUnits = filterUnits(units, activeFilters);
   const matchingFloors = new Set(matchingUnits.map((unit) => unit.floor));
   const activeUnit = units.find((unit) => unit.floor === activeFloor);
 
@@ -96,10 +91,11 @@ export default function BuildingView({ units }: { units: Unit[] }) {
 
       <FilterBar
         units={units}
-        filters={activeFilters}
+        filters={filters}
         availabilityIsKnown={!databaseIsDown}
         matchCount={matchingUnits.length}
         onChange={setFilters}
+        className="glass fixed inset-x-5 bottom-5 gap-y-2 rounded-xl px-7 py-3"
       />
 
       {/* Fades to the floor page's background at the end of the zoom. */}

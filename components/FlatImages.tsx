@@ -26,7 +26,13 @@ export default function FlatImages({ floor, bedrooms, room, time, onOpenRoom }: 
   return (
     <>
       <div aria-hidden={image !== undefined} className={fade(!image)}>
-        <FloorPlan floor={floor} bedrooms={bedrooms} visible={!image} onOpenRoom={onOpenRoom} />
+        <FloorPlan
+          floor={floor}
+          bedrooms={bedrooms}
+          visible={!image}
+          onOpenRoom={onOpenRoom}
+          className="inset-x-6 top-20 bottom-28"
+        />
       </div>
       {roomImages.map(({ name, src }) => (
         <Image

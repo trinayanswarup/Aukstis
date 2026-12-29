@@ -43,6 +43,8 @@ On Windows, keep the project in a folder with a short path, such as
 | `lib/floorShapes.ts`     | The clickable outline of each floor                     |
 | `lib/planLayouts.ts`     | Rooms, doors, windows and furniture of each floor plan  |
 | `components/FloorView.tsx` | The page of one floor: plan, rooms, buttons, panel     |
+| `components/phone`       | The light version for phones: tower, photos and booking |
+| `components/ScreenSwitch.tsx` | Chooses between the phone version and the full site |
 | `components/plan3d`      | Draws the floor plans as a 3D model                     |
 | `lib/walkPath.ts`        | The way from one room to the next, through the doors    |
 | `components/rooms`       | The realistic rooms, and walking from one to the next   |

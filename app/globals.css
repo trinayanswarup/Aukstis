@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Computers and tablets. Everything smaller, also a phone on its side, gets the light
+   version. The same as WIDE in lib/screen.ts. */
+@custom-variant wide (@media (min-width: 900px) and (min-height: 480px));
+
 /* The site's colours. Tailwind turns each one into classes such as bg-ink. */
 @theme {
   --color-ink: #10201f;
@@ -64,13 +68,28 @@ body {
    it stay lined up at every window size. */
 .scene {
   container-type: size;
-  height: 100dvh;
-  min-height: 47vw;
+  height: 100svh;
+  min-height: 34rem;
+
+  @variant wide {
+    height: 100dvh;
+    min-height: 47vw;
+  }
 }
 
 .stage {
-  width: max(100cqw, 100cqh * 16 / 9);
+  --width: max(100cqw, 100cqh * 16 / 9);
+  width: var(--width);
   aspect-ratio: 16 / 9;
+  /* Phones only show a part of the picture. The middle of the tower is at 63% of it,
+     and that goes in the middle of the screen. */
+  left: max(100cqw - var(--width), 50cqw - var(--width) * 0.63);
+
+  @variant wide {
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+  }
 }
 
 /* The floor plan. It always keeps the shape of the plan images (1430 x 850) and

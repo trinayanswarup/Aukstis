@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { show3D } from "./images";
+import { isWideScreen } from "./screen";
 
 // Loads the 3D code after the page is showing, and says when it is ready. It stays
-// false in browsers that can't show 3D, and when 3D is off in lib/images.ts.
+// false on phones, in browsers that can't show 3D, and when 3D is off in lib/images.ts.
 export function use3DReady() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!show3D || !browserHas3D()) return;
+    if (!show3D || !isWideScreen() || !browserHas3D()) return;
     let left = false;
     import("@/components/plan3d/Apartment3D")
       .then(() => {

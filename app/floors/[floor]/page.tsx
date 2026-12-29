@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import FloorView from "@/components/FloorView";
+import PhoneFloor from "@/components/phone/PhoneFloor";
+import ScreenSwitch from "@/components/ScreenSwitch";
 import { floorShapes } from "@/lib/floorShapes";
 import { getUnits } from "@/lib/getUnits";
 
@@ -37,11 +39,14 @@ async function Floor({ floor }: { floor: number }) {
   const unit = units.find((unit) => unit.floor === floor);
   if (!unit) notFound();
 
+  const props = {
+    unit,
+    hasFloorBelow: units.some((other) => other.floor === floor - 1),
+    hasFloorAbove: units.some((other) => other.floor === floor + 1),
+  };
   return (
-    <FloorView
-      unit={unit}
-      hasFloorBelow={units.some((other) => other.floor === floor - 1)}
-      hasFloorAbove={units.some((other) => other.floor === floor + 1)}
-    />
+    <ScreenSwitch phone={<PhoneFloor {...props} />}>
+      <FloorView {...props} />
+    </ScreenSwitch>
   );
 }
