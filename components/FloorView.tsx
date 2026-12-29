@@ -86,7 +86,7 @@ export default function FloorView({ unit, hasFloorBelow, hasFloorAbove }: Props)
             </div>
             <RoomViewer
               label={`${room?.name ?? "Room"} on floor ${floor}. Turn with the arrow keys.`}
-              rooms={layout.rooms}
+              layout={layout}
               bedrooms={bedrooms}
               room={room}
               time={time}

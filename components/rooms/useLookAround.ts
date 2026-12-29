@@ -22,6 +22,7 @@ export function useLookAround(onTurn: (turn: number) => void) {
   const canvas = useThree((state) => state.gl.domElement);
   const get = useThree((state) => state.get);
   const goal = useRef({ turn: 0, tilt: 0 });
+  const held = useRef(false);
 
   const look = useMemo(
     () => ({
@@ -30,6 +31,11 @@ export function useLookAround(onTurn: (turn: number) => void) {
       turnTo(turn: number, tilt = goal.current.tilt) {
         goal.current = { turn, tilt: MathUtils.clamp(tilt, LOWEST, HIGHEST) };
         get().invalidate();
+      },
+      // During a walk, the walk decides where you look.
+      hold(isHeld: boolean) {
+        held.current = isHeld;
+        if (!isHeld) goal.current = { turn: get().camera.rotation.y, tilt: get().camera.rotation.x };
       },
       // Turns the camera at once, without the soft movement.
       jumpBy(turn: number) {
@@ -89,6 +95,7 @@ export function useLookAround(onTurn: (turn: number) => void) {
       onTurn(camera.rotation.y);
     }
 
+    if (held.current) return;
     const { turn, tilt } = goal.current;
     const { x, y } = camera.rotation;
     if (x === tilt && y === turn) return;

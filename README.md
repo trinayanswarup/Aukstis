@@ -44,7 +44,8 @@ On Windows, keep the project in a folder with a short path, such as
 | `lib/planLayouts.ts`     | Rooms, doors, windows and furniture of each floor plan  |
 | `components/FloorView.tsx` | The page of one floor: plan, rooms, buttons, panel     |
 | `components/plan3d`      | Draws the floor plans as a 3D model                     |
-| `components/rooms`       | The realistic rooms, and gliding from one to the next   |
+| `lib/walkPath.ts`        | The way from one room to the next, through the doors    |
+| `components/rooms`       | The realistic rooms, and walking from one to the next   |
 | `lib/roomPhotos.ts`      | Which layouts have realistic pictures of the rooms      |
 | `lib/planRooms.ts`       | The clickable rooms on the flat floor plan images       |
 | `lib/getUnits.ts`        | Reads the units, or the saved copy if that fails        |

@@ -3,7 +3,11 @@ import { useCallback, useState } from "react";
 import RoomPictures, { type RoomPicturesProps } from "./RoomPictures";
 import ViewShift from "./ViewShift";
 
-type Props = Omit<RoomPicturesProps, "onReady"> & {
+// How sharp the walk is, compared to the screen. If the computer can't keep up, it
+// takes a step down. You hardly see that while you move.
+const WALK_SHARPNESS = [undefined, 0.7, 0.5];
+
+type Props = Omit<RoomPicturesProps, "onReady" | "onWalk" | "onSlow"> & {
   label: string;
   // How many pixels on the right are covered by the panel.
   covered: number;
@@ -13,6 +17,8 @@ type Props = Omit<RoomPicturesProps, "onReady"> & {
 // and drag to look around.
 export default function RoomViewer({ label, covered, ...pictures }: Props) {
   const [ready, setReady] = useState(false);
+  const [walking, setWalking] = useState(false);
+  const [step, setStep] = useState(0);
   const onReady = useCallback((isReady: boolean) => setReady(isReady), []);
   const { room } = pictures;
   const shown = ready && room !== undefined;
@@ -31,11 +37,16 @@ export default function RoomViewer({ label, covered, ...pictures }: Props) {
         <Canvas
           flat
           frameloop="demand"
-          dpr={[1, 1.5]}
-          camera={{ fov: 62, near: 0.1, far: 60, position: [0, 0, 0] }}
+          dpr={(walking && WALK_SHARPNESS[step]) || [1, 1.5]}
+          camera={{ fov: 62, near: 0.1, far: 150, position: [0, 0, 0] }}
           className="cursor-grab touch-none active:cursor-grabbing"
         >
-          <RoomPictures {...pictures} onReady={onReady} />
+          <RoomPictures
+            {...pictures}
+            onReady={onReady}
+            onWalk={setWalking}
+            onSlow={() => setStep((now) => Math.min(now + 1, WALK_SHARPNESS.length - 1))}
+          />
           <ViewShift covered={covered} />
         </Canvas>
       </div>

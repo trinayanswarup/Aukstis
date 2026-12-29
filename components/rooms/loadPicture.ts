@@ -19,12 +19,13 @@ export function downloadPicture(url: string) {
 }
 
 // Makes a picture ready to draw. The browser unpacks it in the background, so the
-// page doesn't freeze.
-export async function loadPicture(url: string) {
+// page doesn't freeze. With a width, it makes the picture smaller.
+export async function loadPicture(url: string, width?: number) {
   const picture = await createImageBitmap(await downloadPicture(url), {
     imageOrientation: "flipY",
     premultiplyAlpha: "none",
     colorSpaceConversion: "none",
+    ...(width && { resizeWidth: width, resizeQuality: "medium" as const }),
   });
   const texture = new Texture(picture);
   texture.flipY = false; // Already done above.

@@ -45,7 +45,7 @@ export default function MiniPlan({ layout, room, arrow, onOpenRoom }: Props) {
         )}
         <div
           ref={arrow}
-          className="pointer-events-none absolute transition-[left,top] duration-700 ease-out motion-reduce:transition-none"
+          className="pointer-events-none absolute transition-[left,top] duration-[1800ms] ease-out motion-reduce:transition-none"
           style={{ left: `${(standX / width) * 100}%`, top: `${(standZ / depth) * 100}%` }}
         >
           <svg viewBox="-20 -20 40 40" aria-hidden className="absolute -top-5 -left-5 size-10 fill-amber">
